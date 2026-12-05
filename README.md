@@ -1,5 +1,7 @@
 # Learning to Pace a SPY Purchase
 
+[![Reproduce submission notebook](https://github.com/michaeletro/ams520-spy-bats-research/actions/workflows/reproduce-notebook.yml/badge.svg)](https://github.com/michaeletro/ams520-spy-bats-research/actions/workflows/reproduce-notebook.yml)
+
 Michael Perez · AMS 520 Machine Learning in Quantitative Finance and AMS 518 Advanced Stochastic Models, Risk Assessment, and Portfolio Optimization · Fall 2026
 
 The study asks whether bid and ask slopes improve estimates of displayed purchase cost and whether better estimates improve the pace of a fixed SPY buy. It uses historical SPY/BATS displayed quotes. The execution replay keeps the directional price forecast at zero and measures completion alongside marked cost and 95% CVaR. The price-pressure analysis varies assumed pressure and decay with the simulated fills held fixed.

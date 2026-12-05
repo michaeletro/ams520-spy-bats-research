@@ -36,13 +36,20 @@ is \(0/2\) for each policy at every size and cutoff on that overlap, with no CVa
 \newpage
 \pdfbookmark[1]{Sources and reproducibility}{sources}
 \heading{SOURCES}{Reproduce the research}
-The source bundle contains the model-to-result code map, tables, figures and
-validation scripts. The matched dollar-target artifacts record eligibility,
-each policy's outcome and the resulting risk sample. The tables use 6,784 new
-policy--start--deadline records, including depth exclusions, plus 1,696
-records from the sealed \$1M reference.
-The leave-one-date-out calculation and both new figures can be regenerated
-from the included CSVs with \texttt{build\_matched\_exhibits.py}.
+\textbf{Reproduce the published exhibits.} Run the
+\href{https://github.com/michaeletro/ams520-spy-bats-research/blob/main/notebooks/AMS520_SPY_BATS.ipynb}{public notebook}
+with the included aggregate tables. The
+\href{https://github.com/michaeletro/ams520-spy-bats-research/blob/main/SUBMISSION_REPRODUCTION.md}{reproduction guide}
+explains the checks and which estimates are read from saved results.
+The matched tables summarize 6,784 new policy--start--deadline records,
+including depth exclusions, plus 1,696 from the sealed \$1M reference.
+
+\textbf{Recompute from source inputs.} The
+\href{https://github.com/michaeletro/ams520-spy-bats-research/blob/main/README-original.md}{implementation guide and code map}
+identify the fitting, replay and inference code. Refitting and replaying fills
+require authorized historical inputs and checkpoints. Rebuilding the
+date-omission figure uses the saved aggregate results. Recomputing its exact
+CVaR values requires the private cohort membership and per-start marked losses.
 
 \textbf{AI assistance.} AI tools assisted with coding, analysis, verification,
 figures and drafting. The author is responsible for reviewing the work and

@@ -7,9 +7,10 @@ Let \(H_i^-\) be inherited price pressure in bp before child \(i\) fills,
  \Delta L=\sum_i\frac{q_i p_i}{Qm_0}\,H_i^- .
 \end{equation}
 Here \(\lambda\) is the shock in bp from buying 1\% of the chosen displayed depth.
-This earlier \$1M sensitivity uses its original 39 marked starts on six dates. It
-reprices the same qualified fills within the original cash budget, holding schedules
-and later quotes fixed. The new matched comparisons use 35 starts.
+The earlier \$1M sensitivity uses 39 marked starts on six dates. It reprices
+the same qualified fills, holding schedules and later quotes fixed, for pressure
+settings where both policies stay within their original cash budgets.
+The new matched comparisons use 35 starts.
 
 \begin{center}
 \includegraphics[width=.96\linewidth]{figures/dollar_price_pressure.png}
@@ -21,10 +22,10 @@ The unit is bp per 1\% of top-three ask depth.}
 \end{center}
 
 \subhead{The tie depends on how quickly pressure fades}
-At 30 minutes, the CVaR crossover rises from about 0.060 to 0.479 bp per 1\%
-of top-three depth when the assumed half-life drops from 120 to 5 seconds.
-With a 30-second half-life and ten displayed ask levels, the crossover is about 0.598 bp.
-These thresholds show how much pressure would be needed to reverse the sample rankings.
+For time-paced versus fastest feasible at 30 minutes, the CVaR crossover
+rises from about 0.060 to 0.479 bp per 1\% of top-three depth when the assumed
+half-life drops from 120 to 5 seconds. With a 30-second half-life and ten displayed
+ask levels, the crossover is about 0.598 bp per 1\% of that depth.
 
 \newpage
 \pdfbookmark[1]{Execution data and limits on measured impact}{venue-limit}
