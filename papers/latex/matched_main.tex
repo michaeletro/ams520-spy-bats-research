@@ -1,0 +1,78 @@
+\pdfbookmark[1]{Dollar targets on identical starts}{extension}
+\heading{MATCHED DOLLAR TARGETS \quad AMS 520 / AMS 518}{Fastest feasible led on the shared starts}
+The follow-up refits six models at \$500K, \$750K, \$1.25M and \$5M and compares
+them with fastest feasible and time-paced buying at 5, 10, 15 and 30 minutes.
+The sealed \$1M replay is a reference. A dollar target \(B_{\rm USD}\) fixes quantity
+at \(\lfloor B_{\rm USD}/m_0\rfloor_{12}\), rounded down to 12 decimal places. The conversion
+assumes one reported depth unit per share. We require the entire target to fit
+in the ten-level ask book at the start and retain the original fill checks.
+
+\subhead{Use the same starts to compare completion and risk}
+Of 53 frozen starts across eight dates, 47 pass the initial depth check at every
+size through \$1.25M. Of those 47, the same 35 starts on five dates have a
+qualified midpoint at all four deadlines. We use those 35 for \emph{both}
+metrics below. CVaR gives equal weight to dates and applies
+Eq.~\eqref{risk:loss} to unbought shares at each policy's deadline.
+
+\figureblock{.99}{matched_35_across_deadlines}{Purchases completed (top) and marked
+95\% CVaR (bottom), on identical starts. The three requested sizes with qualified
+marks appear alongside the sealed \$1M reference. The dashed gray line shows that time-paced
+buying leaves more purchases unfinished. The 15-minute dip in the \$750K panel
+motivates the closer comparison on the next page.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Completed out of 35} & \multicolumn{2}{c}{95\% CVaR (bp)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+30-minute target & Fastest & Time-paced & Fastest & Time-paced\\
+\midrule
+\$500K & 34 & 10 & 5.77 & 11.79\\
+\$750K & 34 & 10 & 7.06 & 11.79\\
+\$1M (reference) & 33 & 6 & 7.20 & 11.79\\
+\$1.25M & 33 & 6 & 6.95 & 11.79\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Same 35 starts. From \$1M to \$1.25M, fastest feasible's CVaR
+falls in basis points while the dollar equivalent rises from about \$720 to \$868.}
+\end{center}
+
+\newpage
+\pdfbookmark[1]{The 750K exception and 5M limit}{matched-exceptions}
+\heading{MATCHED DOLLAR TARGETS \quad THE EXCEPTION}{Lower tail cost came with fewer completed buys}
+Fastest feasible led on completion at all 12 combinations of \$500K, \$750K
+and \$1.25M and had the lowest 95\% CVaR in 11. At \$750K and 15 minutes,
+the monotone slope model's CVaR was 0.205 bp lower than fastest feasible.
+It completed 10 fewer of the same 35 purchases. The monotone base model
+was within 0.003 bp of the slope model's CVaR.
+
+\figureblock{.97}{matched_750k_exception}{\$750K at 15 minutes on 35 shared starts.
+The dot plot zooms in on the difference in marked tail costs. Fastest feasible
+had lower 95\% VaR, 2.151 bp versus 4.187 bp for monotone with slopes.}
+
+Valuing unbought shares at the common 30-minute midpoint leaves the CVaR
+difference near 0.204 bp with the 15-minute fills held fixed. Omit either
+October 16 or October 20 and the CVaR ranking reverses. The \hyperref[sec:date-omission]{date-omission chart on p.~28} shows all five checks.
+Each policy's full-sample tail uses three starts. On the 23 starts completed
+by both monotone arms in the shared eligible cohort, adding slopes changed
+mean executed cost by \(-0.006\) bp (Holm-adjusted \(p=1\)). The paired test
+concerns the mean cost. The CVaR ranking is descriptive. The sealed \$1M
+reference also has a 15-minute exception with fewer completions.
+
+\subhead{Why the \$5M replay cannot estimate CVaR}
+Only two of 53 starts passed the initial depth check at \$5M. Neither finished
+under any policy. The October 9 recording ended before the cutoffs. On
+November 9, the next qualified observation came after the shorter deadlines,
+and the recording ended before the 30-minute cutoff.
+At \$5M, fastest feasible bought 50 units on October 9 and none on November 9.
+Neither start had a verified deadline midpoint, so the unbought shares
+cannot be valued under Eq.~\eqref{risk:loss} and the loss sample is empty.
+
+\band{\textbf{Matching across all four requested sizes.} Adding \$5M leaves just
+those two starts. Every policy completes zero purchases at every cutoff on that
+overlap, and CVaR is unavailable. The 35-start analysis retains the three
+requested sizes with sufficient marks and the sealed \$1M reference.}
+
+\newpage
+

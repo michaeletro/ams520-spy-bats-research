@@ -1,0 +1,122 @@
+\heading{AMS 520 \quad COST TARGET AND MODELS}{How much does the current book charge for size?}
+
+\subhead{Measure the exact sweep of the displayed asks}
+At time \(t\), write \(a_{t,j}\) for ask price at level \(j\), \(v_{t,j}(q)\) for units taken at
+that level when buying \(q\) units cheapest-first, and \(m_t\) for the midpoint. Let \(D^a_t\)
+be the total displayed ask depth used in the study, and \(x=q/D^a_t\) the fraction purchased.
+The study uses ten distinct levels on each side. Let \(\kappa=10^4\)
+convert a price fraction to basis points (bp).
+\begin{equation}\label{ml:static-target}
+ F_t(x)=\frac{\kappa }{m_tD^a_t}\sum_j (a_{t,j}-m_t)v_{t,j}(xD^a_t),
+ \qquad c_t(q)=\frac{F_t(x)}{x},\quad 0<x\le1.
+\end{equation}
+\(c_t(q)\) is the average concession above the midpoint in bp. Dividing \(F_t(x)\) by \(x\)
+gives \(qm_t\) as the denominator. This is the order's value at the midpoint.
+The models estimate this exact sweep from compact features measured at the same time.
+
+\subhead{Estimate the same target with two different curve shapes}
+Write \(L_t=\kappa (a_{t,1}/m_t-1)\) for the current half-spread in basis points.
+Both models start at the half-spread and estimate the extra cost of reaching deeper asks.
+\begin{align}
+ \widehat F^{\mathrm{power}}_t(x)
+   &=L_t x+A_t x^p,\qquad A_t\ge0,\quad p\ge1,\label{ml:power}\\
+ \widehat F^{\mathrm{flex}}_t(x_k)
+   &=L_t x_k+\sum_{j=1}^{k}(x_j-x_{j-1})\widehat c_{t,j},
+   \qquad 0\le\widehat c_{t,1}\le\cdots\le\widehat c_{t,k}.\label{ml:flex}
+\end{align}
+Histogram gradient boosting fits the power amplitude or the marginal excess
+of each size interval. Nondecreasing marginal costs make the flexible curve
+convex. See the \hyperref[sec:fit-derivation]{training targets and fits} and
+\hyperref[sec:static-controls]{four static benchmark equations}.
+
+\subhead{A worked example using the same ask ladder}
+Take an illustrative book with 50 units each at \(1,2,3\) bp above midpoint. Its exact
+100-unit average is \((50\cdot1+50\cdot2)/100=1.50\) bp. Give the illustrative power
+curve \(p=2,A=1\) bp so both curves give the same full-depth average of \(2\) bp.
+At \(x=2/3\), the power estimate is \(1.67\) bp, while the flexible curve with excess
+marginal costs \((0,1,2)\) bp reproduces \(1.50\) bp.
+\figureblock{.81}{toy_model_comparison}{Illustrative cumulative \emph{excess} above the
+half-spread. At 100 units the two excess values are \(4/9\) and \(1/3\) bp. Add \(L_tx\)
+and divide by \(x\) to recover average cost.}
+
+\newpage
+
+\heading{AMS 520 \quad MATCHED STATIC TEST}{Slope improves current-cost estimates in both families}
+
+\subhead{Keep the data fixed and vary the inputs}
+The base features are spread, side depth, imbalance, concentration and ask curvature.
+The slope arm adds the bid and ask slopes and their quantity-normalized versions.
+Each within-family pair shares validation settings and is evaluated on the same books and sizes.
+An expanding date split trains and tunes strictly before each test date. In the first fold,
+October 7 and 9 train, October 12 validates and October 16 tests. The other test dates
+are October 20, 23, 27 and November 9, 2026.
+
+For either side \(s\), form \(u_j^s\), the cumulative fraction of displayed size through level
+\(j\), and \(d_j^s=\kappa |p_j^s-m|/m\), the price distance in bp. Its slope is the
+least-squares coefficient \(\widehat\beta^s=\operatorname{Cov}_j(u_j^s,d_j^s)/
+\operatorname{Var}_j(u_j^s)\), with each price level weighted equally. The quantity-normalized
+version is \(1000\widehat\beta^s/D^s\), in bp per 1,000 reported units.
+
+\figureblock{.94}{static_fit}{Average cost RMSE on 75,532 books across five later development dates.
+Each book contributes 16 positive purchase sizes. Average squared errors within dates, give each
+date equal weight, and take the square root.}
+
+\subhead{Separate the gains from curve shape and from slope}
+\textbf{Curve shape.} With only the base features, flexible gives 0.06240 bp RMSE and
+state power gives 0.07442 bp. Global fitted power and square-root average benchmarks give
+0.09936 and 0.13230 bp, respectively.
+
+\textbf{Slope.} Within state power, adding slope reduces RMSE by \(8.30\%\) to 0.06824 bp.
+Within flexible, it reduces RMSE by \(13.98\%\) to 0.05367 bp.
+Both within-family improvements occur on all five test dates.
+
+\band{\textbf{Interpretation.} These errors measure how well the models estimate a displayed
+sweep at the time the book is observed. Cost savings require a separate test where the
+model changes the timing or size of purchases while a target is still outstanding.}
+
+\newpage
+
+\heading{AMS 520 \quad ADAPTIVE PACING}{Use the liquidity forecast to size child purchases}
+
+\subhead{Learn the later walking cost}
+At decision time \(t\), a distinct set of models predicts the premium for walking the eligible
+future ask book, above its best ask. Fix a purchase target \(Q\), let \(u\) be a fraction of
+that target, and use \(h=1,\ldots,10\) seconds.
+\begin{equation}\label{ml:future-walk}
+ E^{(Q)}_{t,h}(u)=\frac{\kappa }{Qm_t}
+       \sum_j (a_{t+h,j}-a_{t+h,1})v_{t+h,j}(Qu).
+\end{equation}
+The two families are refit to this label. State power learns the amplitude in
+\(\widehat E_{t,h}(u)=A_{t,h}u^p\); monotone marginal learns the nonnegative, nondecreasing
+increments per unit of \(u\). The cost inputs are available before execution. The replay compares three nested feature sets in each family: other book
+and recent history features, added slope levels, and added levels with changes over \(1,5,10\)
+seconds. The \hyperref[sec:feature-definitions]{input definitions} specify the slope changes and
+chronological release checks. Each planned fill uses the current
+half-spread with the predicted walking premium. Realized midpoint movement enters the final
+shortfall measured in simulation.
+
+\subhead{Update the quantity due as the deadline approaches}
+Let \(T\) be the deadline in seconds, \(e\) elapsed time, \(R\) remaining target and \(X=Q-R\)
+units already filled. For a short plan of length \(H=\min(10,T-e)\), aim at the linear
+completion quota \(Q(e+H)/T\) and round up the shortfall in 5-unit steps, capped at \(R\).
+\begin{equation}\label{ml:quota}
+ B=\min\!\left(R,5\left\lceil\frac{[Q(e+H)/T-X]_+}{5}\right\rceil\right).
+\end{equation}
+The optimizer allocates these \(B\) units over \(H\) slots. If \(x_h\) is the fraction of
+the target already bought at slot \(h\), the modeled incremental cost of \(q_h\) units is
+\(q_h L_t+Q[\widehat E_{t,h}(x_h+q_h/Q)-\widehat E_{t,h}(x_h)]\).
+A finite-grid dynamic program finds the feasible plan with minimum modeled cost and
+requests only its first child. The engine checks cash and available liquidity at the next
+qualified one-second observation, then updates inventory and replans. Breaks cancel pending
+orders and contribute no fills.
+
+\subhead{Compare learned schedules with simple rules}
+Fastest feasible requests the safe cap. The time-paced rule requests the lesser of that cap
+and \(R/S\), where \(S\) is the number of remaining one-second decision slots. Current-book persistence uses the present walking curve at every slot
+instead of estimating a new curve. A model can improve its curve estimate and still have
+little effect on fills when the cap binds or qualified opportunities are scarce.
+
+\band{\textbf{What counts as improvement.} Measure realized simulated acquisition cost in
+basis points on common completed obligations, and retain completion and marked risk results
+on their stated cohorts. An error reduction in Equation~\ref{ml:static-target}'s target
+does not establish a lower policy cost.}

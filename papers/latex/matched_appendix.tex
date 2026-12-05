@@ -1,0 +1,96 @@
+\newpage
+\pdfbookmark[1]{Matched policy results by deadline}{matched-tables}
+\heading{APPENDIX \quad SAME 35 STARTS}{Completion and CVaR by policy and cutoff}
+Each cell gives the number of completed purchases out of 35 and the
+95\% CVaR in basis points of arrival notional. Every comparison below uses the
+same 35 starts and gives each of the five dates equal weight in CVaR.
+The eight policies retain the same fill-quality checks. The CVaR
+mark is the qualified midpoint at each cutoff.
+
+\newcommand{\matchedTable}[2]{%
+\subhead{#1}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & 5 min & 10 min & 15 min & 30 min\\
+\midrule
+\input{data/matched_#2_rows.tex}
+\end{tabular}
+\end{center}}
+
+\matchedTable{\$500K}{500000}
+\matchedTable{\$750K}{750000}
+
+\newpage
+\heading{APPENDIX \quad SAME 35 STARTS}{Higher sizes and the boundary of the sample}
+\matchedTable{\$1.25M}{1250000}
+\matchedTable{\$1M sealed reference}{1000000}
+
+\subhead{\$5M and the exact overlap across all four new sizes}
+The original start gate admitted two starts. At each of the four deadlines,
+each of the eight policies completed \(0/2\), with zero qualified terminal marks.
+Those same two starts form the overlap of all four requested sizes. Completion
+is \(0/2\) for each policy at every size and cutoff on that overlap, with no CVaR.
+
+\newpage
+\pdfbookmark[1]{Sources and reproducibility}{sources}
+\heading{SOURCES}{Reproduce the research}
+The source bundle contains the model-to-result code map, tables, figures and
+validation scripts. The matched dollar-target artifacts record eligibility,
+each policy's outcome and the resulting risk sample. The tables use 6,784 new
+policy--start--deadline records, including depth exclusions, plus 1,696
+records from the sealed \$1M reference.
+The leave-one-date-out calculation and both new figures can be regenerated
+from the included CSVs with \texttt{build\_matched\_exhibits.py}.
+
+\textbf{AI assistance.} AI tools assisted with coding, analysis, verification,
+figures and drafting. The author is responsible for reviewing the work and
+final submission.
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{10}\small\setlength{\itemsep}{2pt}
+\bibitem{almgren} R. Almgren and N. Chriss (2001).
+\href{https://doi.org/10.21314/JOR.2001.041}{Optimal execution of portfolio transactions}.
+\emph{Journal of Risk}, 3(2), 5--39.
+\bibitem{cvar} R. T. Rockafellar and S. Uryasev (2000).
+\href{https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf}{Optimization of conditional value-at-risk}.
+\emph{Journal of Risk}, 2(3), 21--41.
+
+\bibitem{ahn} H.-J. Ahn, K.-H. Bae and K. Chan (2001).
+\href{https://doi.org/10.1111/0022-1082.00345}{Limit orders, depth, and volatility: Evidence from the Stock Exchange of Hong Kong}.
+\emph{Journal of Finance}, 56(2), 767--788.
+
+\bibitem{naes} R. N{\ae}s and J. A. Skjeltorp (2006).
+\href{https://doi.org/10.1016/j.finmar.2006.04.001}{Order book characteristics and the volume--volatility relation: Empirical evidence from a limit order market}.
+\emph{Journal of Financial Markets}, 9(4), 408--432.
+
+\bibitem{duong} H. N. Duong and P. S. Kalev (2014).
+\href{https://doi.org/10.1016/j.intfin.2014.02.004}{Anonymity and the information content of the limit order book}.
+\emph{Journal of International Financial Markets, Institutions and Money}, 30, 205--219.
+
+\bibitem{valenzuela} M. Valenzuela, I. Zer, P. Fryzlewicz and T. Rheinl\"ander (2015).
+\href{https://doi.org/10.1016/j.finmar.2015.03.001}{Relative liquidity and future volatility}.
+\emph{Journal of Financial Markets}, 24, 25--48.
+
+\bibitem{almgrenimpact} R. Almgren, C. Thum, E. Hauptmann and H. Li (2005).
+\href{https://www.cis.upenn.edu/~mkearns/finread/costestim.pdf}{Direct estimation of equity market impact}.
+\emph{Risk}, 18(7), 57--62.
+
+\bibitem{toth} B. T\'oth, Y. Lemp\'eri\`ere, C. Deremble, J. de Lataillade, J. Kockelkoren and J.-P. Bouchaud (2011).
+\href{https://doi.org/10.1103/PhysRevX.1.021006}{Anomalous price impact and the critical nature of liquidity in financial markets}.
+\emph{Physical Review X}, 1, 021006.
+
+\bibitem{cont} R. Cont, A. Kukanov and S. Stoikov (2014).
+\href{https://doi.org/10.1093/jjfinec/nbt003}{The price impact of order book events}.
+\emph{Journal of Financial Econometrics}, 12(1), 47--88.
+
+\bibitem{obizhaeva} A. A. Obizhaeva and J. Wang (2013).
+\href{https://doi.org/10.1016/j.finmar.2012.09.001}{Optimal trading strategy and supply/demand dynamics}.
+\emph{Journal of Financial Markets}, 16(1), 1--32.
+
+\bibitem{cvar-general} R. T. Rockafellar and S. Uryasev (2002).
+\href{https://doi.org/10.1016/S0378-4266(02)00271-6}{Conditional value-at-risk for general loss distributions}.
+\emph{Journal of Banking \& Finance}, 26(7), 1443--1471.
+\end{thebibliography}
+

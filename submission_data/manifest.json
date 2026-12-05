@@ -1,0 +1,116 @@
+{
+  "scope": "Report-level aggregate results only",
+  "tables": {
+    "static_cost_rmse.csv": {
+      "rows": 12,
+      "sha256": "eb094514d0f72e12ae9d2bb45a754b539be9c942edeb697cbd0b7aaec24f4003",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/static_cost_rmse.csv",
+      "scope": "all source summary rows"
+    },
+    "fixed_unit_completion.csv": {
+      "rows": 72,
+      "sha256": "9d3f2314feaf8a958f50b1a8e94aa9148618b315bb4b9d593f83d298f273d0af",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/joint_pacing_all_starts.csv",
+      "scope": "all source summary rows"
+    },
+    "fixed_unit_marked_risk.csv": {
+      "rows": 36,
+      "sha256": "6fd02cac63f0b912f20eb959e1cf3aa89c68702471d7d9aefb5279edbe9bbd44",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/joint_risk_common_mark.csv",
+      "scope": "all source summary rows"
+    },
+    "fixed_unit_paired_cost.csv": {
+      "rows": 24,
+      "sha256": "32d38c01f5e98c73d67c8c606d627573e9a99590f4befff4cb70d1ef90c8e324",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/paired_completed_tests.csv",
+      "scope": "all source summary rows"
+    },
+    "fixed_unit_pacing_path.csv": {
+      "rows": 905,
+      "sha256": "e7d0c63944981ecf1db90557be58c2f17dde0efede68f0e3367a2560f5049635",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/pacing_paths.csv",
+      "scope": "summary rows selected for the report exhibit"
+    },
+    "matched_dollar_completion_risk.csv": {
+      "rows": 448,
+      "sha256": "f5d481ce8d9c14a7d45ed167af525ecbe76c206b219e8a8def888c5393cd58c7",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/followup_completion_and_cvar.csv",
+      "scope": "all source summary rows"
+    },
+    "matched_dollar_support.csv": {
+      "rows": 56,
+      "sha256": "27c2c7ff5dba611bf5e0ae058d48e4edfa4b56af51806891c7003dff971ef307",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/followup_support.csv",
+      "scope": "all source summary rows"
+    },
+    "matched_dollar_date_omission.csv": {
+      "rows": 6,
+      "sha256": "14c9b962956272ad9c357b76358176dc290104ca11f6b26b4de91f99d5f995a0",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/followup_750k_date_drop.csv",
+      "scope": "all source summary rows"
+    },
+    "matched_dollar_alternative_mark.csv": {
+      "rows": 16,
+      "sha256": "a0b6d036fa81f6371902df8abde765cac40b56f25d907c5831b0d83f0cfa32a3",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/followup_marked_risk.csv",
+      "scope": "summary rows selected for the report exhibit"
+    },
+    "assumed_pressure_grid.csv": {
+      "rows": 32,
+      "sha256": "aba37c8ab5d533fd650f4dd550dae00a8505d8f9a9b828d1b19700b45c62d6f8",
+      "archive": "SPY_BATS_Price_Pressure_Sensitivity.zip",
+      "archive_sha256": "35fd9e09a69c56b38669b44eaf511b53082b42d0d047cfe58f20c3de0349fcc7",
+      "archive_member": "results/sensitivity_grid.csv",
+      "scope": "summary rows selected for the report exhibit"
+    },
+    "assumed_pressure_crossings.csv": {
+      "rows": 12,
+      "sha256": "93e4e781acca52895ad6e4b4132fcd662b560bfb82f56f98c39820b53cc87dd1",
+      "archive": "SPY_BATS_Price_Pressure_Sensitivity.zip",
+      "archive_sha256": "35fd9e09a69c56b38669b44eaf511b53082b42d0d047cfe58f20c3de0349fcc7",
+      "archive_member": "results/marked_crossovers.csv",
+      "scope": "summary rows selected for the report exhibit"
+    },
+    "quote_proxy_response.csv": {
+      "rows": 3,
+      "sha256": "ba16c2ec5e5dea7d9e18d033dd73ee994d01d2b6c2877de36ad67261b797fc57",
+      "archive": "AMS_520_518_SPY_BATS_Joint_Report_v8_LaTeX.zip",
+      "archive_sha256": "74b2b9cd2a099ff8848ebd3dc564a723ade0cf9be13a214fa42e8234598f739d",
+      "archive_member": "data/strict_quote_response.csv",
+      "scope": "all source summary rows"
+    },
+    "quote_proxy_pacing_example.csv": {
+      "rows": 1,
+      "sha256": "b85a508a15d5904e341520ad7afc2840f298b8aefe54a7b469fd80d477cdf30a",
+      "archive": "SPY_BATS_Empirical_Quote_Response.zip",
+      "archive_sha256": "539b621c37b186b2f39371afd76be11882202c71b0036d0acd95ffb1dd624b1d",
+      "archive_member": "replay/empirical_replay_pairs.csv",
+      "scope": "summary rows selected for the report exhibit"
+    }
+  },
+  "quote_proxy_support": {
+    "origins": 1487,
+    "ask_reductions": 475,
+    "dates": 5,
+    "walk_forward_test_dates": 3,
+    "source": "Joint report v8, page 15"
+  }
+}

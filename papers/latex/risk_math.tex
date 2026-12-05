@@ -1,0 +1,49 @@
+\newpage
+\phantomsection
+\label{sec:risk-derivation}
+\pdfbookmark[1]{Risk measures and paired inference}{risk-derivation}
+\heading{APPENDIX \quad RISK AND INFERENCE}{From replay losses to tail risk}
+
+\subhead{Give every date the same total weight}
+Let \(L_i=L(T;M)\vert_{\text{start }i}\) be the marked implementation shortfall for start \(i\), in
+arrival basis points, from Equation~\eqref{risk:loss}. For the common marked
+sample, date \(d\) contributes \(n_d\) starts and there are \(D\) dates.
+\begin{align}
+ w_i&=\frac{1}{D\,n_{d(i)}},
+ &\widehat{\operatorname{VaR}}_\alpha
+ &=\inf\left\{z:\sum_{i:L_i\le z}w_i\ge\alpha\right\}.
+ \label{eq:weighted-var}
+\end{align}
+At \(\alpha=0.95\), write \(v=\widehat{\operatorname{VaR}}_{.95}\) and
+\(W_{>}=\sum_{i:L_i>v}w_i\). Equation~\eqref{risk:cvar} averages the losses
+strictly above \(v\) and takes just enough weight at \(v\) to fill the tail:
+\[
+ \widehat{\operatorname{CVaR}}_{.95}
+ =\frac{\sum_{i:L_i>v}w_i L_i+(.05-W_{>})v}{.05}.
+\]
+For example, if 3\% of the weight is at 12 bp and the next 4\% is at 8 bp,
+with all remaining weight below 8 bp, the 95\% VaR is 8 bp. The tail uses all 3\% at 12 bp and 2\% at 8 bp,
+so CVaR is \((.03\cdot12+.02\cdot8)/.05=10.4\) bp. These are illustrative
+losses. In the replay, a verified mark values any unfinished quantity,
+while the completion count measures how many targets were bought in full.
+
+\subhead{The residual path sets exposure to midpoint moves}
+Under the drift-free, constant-volatility model with a deterministic schedule
+and valuation at \(T\), the timing variance is \(\sigma^2 A_2\). Linear buying
+leaves \(R_t/Q=1-t/T\) and \(A_2=T/3\). An idealized purchase completed immediately
+leaves \(A_2=0\). For a 30-minute deadline, the linear path has \(600\) seconds
+of squared exposure. The replay measures exposure on each realized simulated path.
+
+\subhead{Test paired mean costs by flipping whole dates}
+For a policy and its reference, let \(L_i^{\rm arm}-L_i^{\rm ref}\) be the
+paired cost difference on a common completed start. Average within date to get
+\(\delta_d\) and across dates to get \(\bar\delta=D^{-1}\sum_d\delta_d\).
+The exact two-sided \(p\)-value is the fraction of sign assignments \(s_d\in\{-1,1\}\) satisfying
+\[
+ \left|\frac{1}{D}\sum_d s_d\delta_d\right|\ \ge\ |\bar\delta|.
+\]
+The test assumes independent, sign-symmetric date effects. The 14 matched purchases span three dates, so the minimum attainable \(p\) is \(2/2^3=0.25\). Holm adjusts
+across the 24 reported contrasts, for which all adjusted \(p\)-values are 1.
+These tests address paired mean costs. The sample CVaR rankings describe
+the observed tail outcomes. Equation~\eqref{eq:price-pressure} separately
+defines how the sensitivity test reprices later fills.

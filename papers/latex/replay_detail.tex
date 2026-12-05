@@ -1,0 +1,99 @@
+\newpage
+\pdfbookmark[1]{Optimizer details and replay example}{optimizer_details}
+\heading{AMS 520 \quad MODEL TO ORDER}{How the optimizer turns a cost curve into a request}
+
+The \hyperref[sec:fit-derivation]{fitting equations} produce a walking
+premium at each horizon and size. The optimizer uses those predictions
+to allocate the quota in Equation~\eqref{ml:quota}.
+
+\phantomsection\label{sec:optimizer}
+\subhead{Solve a small discrete problem, then replan}
+Let \(r\) be unbought units at a candidate slot, \(x_h=(Q-r)/Q\), and \(a\)
+an admissible child size. Add the immediate predicted cost to the minimum cost
+of the remaining plan:
+\[
+ g_h(r,a)=aL_t+Q\big[\widehat E_{t,h}(x_h+a/Q)-\widehat E_{t,h}(x_h)\big].
+\]
+The same current half-spread \(L_t\) applies in every slot. The objective is
+in bp times reported units.
+\begin{equation}\label{eq:bellman}
+ V_h(r)=\min_{a\in\mathcal{A}(r)}
+ \big\{g_h(r,a)+V_{h+1}(r-a)\big\},\qquad
+ V_{H+1}(r)=
+ \begin{cases}
+ 0, &r=R-B,\\
+ +\infty, &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here \(\mathcal A(r)\) includes zero and admissible 5-unit steps, with an exact final
+residual allowed when within the cap. The controller submits only the first request to the simulator.
+If the forecast is unavailable, time-paced buying can take over. Fill eligibility,
+available displayed liquidity and remaining cash are checked again at the next book.
+
+\phantomsection\label{sec:pace-controls}
+\subhead{Benchmark decisions}
+Let \(C_t\) be the feasible cap, \(R_t\) the unbought units, and \(S_t\) the
+remaining one-second decision slots. The controls request
+\begin{equation}\label{eq:pace-controls}
+ q_t^{\rm fastest}=C_t,\qquad
+ q_t^{\rm paced}=\min(C_t,R_t/S_t),\qquad
+ \widehat E_{t,h}^{\rm pers}(u)=E_{t,0}(u).
+\end{equation}
+The last control uses the current walking curve in every slot. For a fixed quota,
+its walking increments telescope, leaving a tie that favors buying earlier.
+The cap is \(\min(R_t,25,0.05D_t^a,D_t^{\rm avail})\) in reported units.
+All three rules use the same next-book cash, liquidity and eligibility checks.
+
+\subhead{Why a small cost difference moves a request}
+On October 27 at 14:53:44 ET, each learned policy had 5 units due with a 25-unit cap.
+The monotone base had a flat modeled objective of \(0.97494\) bp-units across slots and
+chose the earliest. The monotone levels-and-changes objective was \(1.00551\) for slot one
+and \(0.99215\) for slot two. It initially requested zero, then replanned. The two simulated
+5-unit fills arrived one second apart and both paid the same best ask, \$769.30.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+First request & Base & Slope levels & Levels + changes\\\midrule
+State power & 5 & 0 & 5\\
+Monotone marginal & 5 & 5 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Zero means wait and re-evaluate. The first plan does not commit a policy to a later slot.
+
+\newpage
+\pdfbookmark[1]{Six forecasts against the observed book}{forecast_replay}
+\heading{AMS 520 \quad HISTORICAL EXAMPLE}{Six forecasts and the same observed sweep}
+\begin{center}
+ \includegraphics[width=\linewidth]{figures/all_six_forecasts_vs_book.png}
+ \captionof{figure}{First frame at \(t_0+1\) second. Left, displayed bid and ask depth
+ relative to the fixed decision midpoint. Center and right, the three archived forecast
+ variants in each family. Both model panels use identical scales and the same observed sweep.}
+\end{center}
+\textattachfile[color=0 0.39 0.43,mimetype=image/gif,description={All six SPY/BATS walking forecasts and observed book}]{figures/all_six_forecasts_vs_book.gif}{\textbf{Open or save the six-model GIF attachment.}}
+The PDF also includes a printable view above. If your viewer blocks attachments,
+open the standalone GIF distributed with the report. The loop advances the recorded
+book and aligned forecast horizon from \(+1\) to \(+10\) seconds. The decision origin stays fixed.
+
+\subhead{How to read the dark line}
+At a given horizon, sweep the observed asks from cheapest upward. The dark line shows the
+cumulative extra cost above the best ask, normalized by the 200-unit arrival notional.
+It stays at zero while the best ask can supply the requested quantity and rises once the buy
+uses more expensive levels. This is a quote-based calculation. The policy requests and proxy
+fills come from the separate replay ledger. Left-panel depth extends beyond 200 units.
+The right panels compare only the first 200 units.
+
+\subhead{What this example establishes}
+The saved forecasts were available at the decision. The later books supply outcomes only.
+The recorded comparison uses one qualified discrete-snapshot example and does not change any
+execution checks. Forecast curves can lie close together while their small differences across
+time slots still change the next request. This example illustrates that mechanism.
+
+
+\subhead{Connect the curve in Figure 3 to the order on page 5}
+The figure shows the whole 200-unit forecast. The actual decision compared
+buying only five units in the first two slots. The monotone base model saw
+a tie and asked for five immediately. With slope changes the model assigned
+a lower cost to the next slot and initially waited. The two fills paid the
+same best ask. The curve moved the request without changing the price paid
+in this example. Figure 4 asks how those waiting decisions accumulate over
+an entire purchase.
+

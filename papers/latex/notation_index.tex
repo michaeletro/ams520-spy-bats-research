@@ -1,0 +1,147 @@
+\newpage
+\pdfbookmark[1]{Notation index}{notation-index}
+\pdfbookmark[2]{Book and cost-model symbols}{notation-book}
+\phantomsection\label{sec:notation-book}
+\heading{REFERENCE \quad NOTATION}{Order-book and model symbols}
+\noindent\hyperref[sec:model-index]{Model index}\hfill
+\hyperref[sec:notation-pacing]{Pacing and fills}\hfill
+\hyperref[sec:notation-risk]{Risk and pressure}
+
+Symbols in this table describe the book, its features and the cost curves in
+\eqref{ml:static-target}--\eqref{ml:future-walk}.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.48in}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning and units}\\
+\midrule
+\(t, h, t+h\) & Decision time, forecast lead in seconds, and time of the later book.
+The pacing fit uses \(h=1,\dots,10\).\\
+\(s, j, k\) & Bid or ask side (\(s=b,a\)). The indices \(j,k\) can denote displayed levels or
+the grid intervals of the fitted curve. Grid intervals need not coincide with book levels.\\
+\(a_{t,j}, b_{t,j}, m_t\) & Ask and bid prices at level \(j\), and midpoint of the best bid and ask, in dollars per reported unit. \(p_j^s\) denotes the price on either side.\\
+\(n_j^s, D_t^s, v_{t,j}(q)\) & Reported size at a level, displayed depth on side \(s\), and the amount taken at ask level \(j\) by a cheapest-first buy of \(q\) units.\\
+\(\omega_j^s, u_j^s, d_j^s\) & Fraction of side depth at a level, cumulative fraction through the level, and outward price distance from midpoint in bp.\\
+\(\widehat\beta^s,\widetilde\beta^s\) & Slope of \(d_j^s\) against \(u_j^s\), and slope per 1,000 reported units, \(1000\widehat\beta^s/D_t^s\).\\
+\(z_t,\Delta_\ell z_t\) & In the feature comparison, \(z_t\) is a slope feature and
+\(\Delta_\ell z_t=z_t-z_{t-\ell}\), with lag \(\ell\) in seconds.\\
+\(\gamma_2\) & Quadratic coefficient in the ask distance fit. Ask curvature is \(2\gamma_2\).\\
+\(x,u\) & Fraction of displayed ask depth \(q/D_t^a\) in the static fit, and fraction of parent size \(q/Q\) in the pacing fit.\\
+\(x_j,u_j,\bar u_k,\Delta u_k\) & Knots of the static and pacing size grids, and midpoint of the \(k\)-th pacing size interval. Its width is \(\Delta u_k=u_k-u_{k-1}\).\\
+\(L_t,c_t(q),F_t(x)\) & Current half-spread, observed average buy concession over midpoint, and normalized total cost \(x\,c_t(q)\).
+All three are expressed in bp.\\
+\(\kappa\) & Fixed conversion from a price fraction to bp, defined on
+\hyperlink{page.2}{p.~2}.\\
+\(E,\widehat E,E_{t,h}^{(Q)}\) & Observed and fitted normalized excess curves. Static excess is \(F_t(x)-L_tx\).
+The replay label measures excess above the later best ask using \(Qm_t\) as normalizing notional.\\
+\(A_t,A_{t,h},A^*,\widehat A,p\) & Book-dependent excess amplitude in the static and pacing fits, projected training amplitude, decoded amplitude, and power exponent.\\
+ \(A_2^{\rm glob}, A_{3/2}^{\rm glob}, A_*^{\rm glob},p_*\) &
+ Fixed-exponent and tuned-exponent global amplitudes in bp, and the globally
+ selected exponent in \eqref{eq:static-controls}.\\
+\(c_k,\widehat c_k,g_A,g_k\) & Observed and fitted marginal excess costs, then the amplitude and interval booster scores on the log scale. The interval costs are in bp per unit of normalized size.\\
+\([z]_+\) & Positive part, \(\max(0,z)\). Used to impose nonnegative amplitudes and marginal costs.\\
+\bottomrule
+\end{tabularx}
+}
+\newpage
+\pdfbookmark[2]{Symbols for pacing and replay loss}{notation-pacing}
+\phantomsection\label{sec:notation-pacing}
+\heading{REFERENCE \quad NOTATION}{Pacing, fills and measured cost}
+\noindent\hyperref[sec:model-index]{Model index}\hfill
+\hyperref[sec:notation-book]{Book and fit}\hfill
+\hyperref[sec:notation-risk]{Risk and pressure}
+
+These symbols connect the order-size quota in \eqref{ml:quota} to the
+marked shortfall in \eqref{risk:loss}.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.48in}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning and units}\\
+\midrule
+\(q,Q,B_{\mathrm{USD}},Q_t\) & Child quantity, fixed parent quantity, dollar target,
+and quantity used to construct a dollar-tier training example at \(t\). The replay
+fixes \(Q\) using the arrival midpoint \(m_0\). Quantities are in reported units.\\
+\(T,e,H\) & Fill deadline and elapsed time in seconds, and rolling planning length
+\(H=\min(10,T-e)\). The deadline is measured from the start of the parent purchase.\\
+\(R,R_t,R_T,X\) & Unbought units at block start, at time \(t\), and at the deadline,
+and acquired units \(X=Q-R\) at the decision.\\
+\(B,S_t,C_t\) & Units due in the short plan, number of remaining one-second
+decision slots, and cap on the requested child in units.\\
+\(D_t^a,D_t^{\mathrm{avail}}\) & Reported ask depth and the portion available to the
+simulated order after applying the replay's availability checks.\\
+\(\lceil z\rceil\) & Smallest integer at least \(z\). The quota uses it to round up
+in 5-unit steps subject to the outstanding quantity.\\
+\(h,r,a,q_h,\mathcal A(r)\) & Candidate slot, remaining units at that slot,
+chosen action size (\(a=q_h\)), and the set of admissible sizes for remaining
+quantity \(r\), including zero.\\
+\(x_h=(Q-r)/Q\) & Fraction of the parent target already acquired at a candidate slot.
+It has the same denominator as replay size \(u\) and a different denominator from static \(x\).\\
+\(g_h(r,a),V_h(r)\) & Current cost of a candidate child and minimum remaining
+cost of the short plan starting at slot \(h\), in bp times reported units.\\
+\(m_0,Qm_0\) & Arrival midpoint in dollars per unit and arrival target notional in
+dollars. The notional normalizes program shortfall.\\
+\(q_j,p_j,m_j,a_{1,j}\) & Size of simulated fill \(j\), its average price, the
+midpoint at that fill, and the contemporaneous best ask. Price variables are dollars per unit.\\
+\(M,m_M\) & Valuation time and its verified midpoint. The primary analysis
+takes \(M=T\), while the common-mark sensitivity uses the 30-minute midpoint
+for any residual after each policy's own deadline.\\
+\(L(T;M),L_i\) & Program acquisition shortfall in arrival bp, including the verified
+value of any unbought units. \(L_i\) is this loss for start \(i\). \(L_t\) in the
+cost models refers to the current half-spread.\\
+\(\mathbf{1}\{R_T=0\}\) & Completion indicator. It equals one when the policy
+fills the target by the deadline and zero otherwise.\\
+\bottomrule
+\end{tabularx}
+}
+\newpage
+\pdfbookmark[2]{Symbols for tail risk and price pressure}{notation-risk}
+\phantomsection\label{sec:notation-risk}
+\heading{REFERENCE \quad NOTATION}{Tail risk and price pressure}
+\noindent\hyperref[sec:model-index]{Model index}\hfill
+\hyperref[sec:notation-book]{Book and fit}\hfill
+\hyperref[sec:notation-pacing]{Pacing and fills}
+
+The risk statistics summarize the simulated outcomes after replay.
+The \hyperref[eq:price-pressure]{price-pressure calculation} changes their
+valuation under an assumed decay and holds the original fill paths fixed.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.48in}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning and units}\\
+\midrule
+\(i,d(i),D,n_d\) & Purchase-start index, date of start \(i\), number of scored dates,
+and number of eligible starts on date \(d\).\\
+\(w_i\) & Weight \(1/(D n_{d(i)})\) assigned to start \(i\). The weights for each date
+sum to \(1/D\).\\
+\(\alpha,z,v,W_{>}\) & Confidence level (\(\alpha=0.95\) in the reported results),
+trial loss cutoff in bp, the VaR cutoff in bp, and total weight of losses strictly
+above that VaR cutoff.\\
+\(\mathrm{VaR}_{\alpha},\,\mathrm{CVaR}_{\alpha}\) & Weighted loss percentile
+and mean of the worst \(1-\alpha\) of weighted losses, both in arrival bp.
+A fractional weight at the cutoff can complete the tail.\\
+\(A_2,\sigma,L_{\mathrm{timing}}\) & Integrated squared residual fraction (seconds),
+arithmetic price volatility in arrival bp per square-root second, and the portion
+of loss due to timing (arrival bp).\\
+\(L_i^{\mathrm{arm}}, L_i^{\mathrm{ref}}\) & Losses of a model arm and its reference
+on the same eligible start. A negative difference favors the arm.\\
+\(\delta_d,\bar\delta,s_d\) & Mean paired cost difference on date \(d\), its mean
+across dates, and one of the signs \(\{-1,+1\}\) used in the paired test.\\
+\(\mathrm{RMSE}\) & Root mean squared error of the fitted average cost, in bp.
+The reported statistic gives each held-out date equal weight.\\
+\(H_i^{-},\lambda,\tau\) & Inherited pressure immediately before simulated fill \(i\)
+(in bp), assumed pressure from a buy of 1\% of visible depth (in bp), and its assumed
+half-life (seconds).\\
+\(t_i,t_j,D_j\) & Simulated fill times and observed depth in the selected ask levels
+at earlier fill \(j\). In the break-even illustration, \(D_j\) uses the three
+best ask levels.\\
+\(\Delta L\) & Additional marked shortfall in arrival bp from repricing the same
+executed children. The residual mark stays fixed.\\
+\bottomrule
+\end{tabularx}
+}
+
+\noindent\textbf{Reused indexes.} In the risk statistics, \(i\) indexes purchase
+starts and \(D\) counts dates. In the pressure calculation, \(i,j\) index fills
+within one purchase, and \(D_j\) measures depth in reported units.

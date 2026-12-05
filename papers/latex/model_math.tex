@@ -1,0 +1,111 @@
+\newpage
+\pdfbookmark[2]{Fitting the two cost-curve families}{fit_derivation}
+\phantomsection\label{sec:fit-derivation}
+\heading{APPENDIX \quad AMS 520}{Fitting the two cost-curve families}
+
+Let \(E\) be the observed excess-cost curve on a size grid. In the same-book test
+the grid uses \(x=q/D_t^a\), and the excess is \(F_t(x)-L_tx\). In the pacing
+test it uses \(u=q/Q\), with label \(E_{t,h}^{(Q)}(u)\) from
+\eqref{ml:future-walk}. The following equations use \(u_k\) for a generic
+normalized size node, with \(u_0=0\) and \(\Delta u_k=u_k-u_{k-1}>0\).
+
+\subhead{State power fits one amplitude per curve}
+For a candidate exponent \(p\), project the observed curve onto \(u^p\) by
+least squares with a nonnegative amplitude.
+\begin{align}
+ A^*
+ &= \underset{A\ge0}{\arg\min}\sum_k\big(E(u_k)-A u_k^p\big)^2
+  = \left[\frac{\sum_k u_k^p E(u_k)}{\sum_k u_k^{2p}}\right]_+,
+ \label{eq:fit-power}\\
+ \widehat A&=[\exp(g_A)-1]_+,\qquad \widehat E(u)=\widehat A u^p. \notag
+\end{align}
+A histogram gradient-boosted tree model predicts the log target \(\log(1+A^*)\)
+from the inputs in the model variant. Its prediction is \(g_A\).
+Here \([z]_+=\max(0,z)\). The exponent controls curvature and the
+amplitude scales the excess curve for the book and, in replay, the horizon.
+
+\subhead{Monotone marginal fits the incremental cost at each size}
+Divide the observed change in total excess by interval width. Fit a histogram gradient-boosted
+model to \(\log(1+[c_k]_+)\), with \(\bar u_k=(u_{k-1}+u_k)/2\) as a predictor.
+\begin{equation}\label{eq:fit-marginal}
+ c_k=\frac{E(u_k)-E(u_{k-1})}{\Delta u_k},\qquad
+ \widehat c_k=[\exp(g_k)-1]_+,\qquad
+ \widehat E(u_k)=\sum_{j=1}^{k}\Delta u_j\,\widehat c_j .
+\end{equation}
+The booster constrains its prediction \(g_k\) to be nondecreasing in
+\(\bar u_k\) for fixed book inputs. The inverse transform preserves that
+ordering, so the integrated curve is convex. Here \(j\) indexes a fitted
+size interval. It can span more than one physical ask level.
+
+\subhead{Validation chooses curve and tree settings}
+Both boosters fit squared error on the log targets. Chronological validation
+compares full average-cost mean squared error and selects one setting shared
+within each family. The power search tests \(p\in\{1.1,1.25,1.5,1.75,2,2.5,3\}\).
+Both families try 80 or 120 boosting iterations, paired with leaf limits
+of 7 or 15 and L2 penalties of 1 or 5, respectively. The static fit averages
+across its seven tested feature
+sets. The replay averages across its three nested versions. The global static
+power benchmark instead uses a date-weighted mean of the training amplitudes
+from \eqref{eq:fit-power}. It uses that common amplitude for every book.
+
+\band{\textbf{Read the forecast.} The replay's fitted average cost at \(u>0\)
+is \(L_t+\widehat E(u)/u\) in basis points. Liquidity can change by horizon
+while the planner holds the current half-spread fixed.}
+
+\newpage
+\pdfbookmark[2]{Inputs, slopes and validation order}{feature_definitions}
+\phantomsection\label{sec:feature-definitions}
+\heading{APPENDIX \quad AMS 520}{Inputs, slopes and validation order}
+
+\subhead{Measure both sides of the same book}
+For side \(s\in\{a,b\}\), let \(p_j^s,n_j^s\) be the observed price and size at
+level \(j\), ranked from best to worst. Use the selected depth \(D^s=\sum_j n_j^s\)
+to compute the size share \(\omega_j^s=n_j^s/D^s\), cumulative share
+\(u_j^s=\sum_{k\le j}\omega_k^s\), and outward distance \(d_j^s=\kappa |p_j^s-m_t|/m_t\).
+Then
+\begin{equation}\label{eq:slope-quantities}
+ \widehat\beta^s=\frac{\operatorname{Cov}_j(u_j^s,d_j^s)}
+                        {\operatorname{Var}_j(u_j^s)},\qquad
+ \widetilde\beta^s=\frac{1000\,\widehat\beta^s}{D^s},\qquad
+ \Delta_\ell z_t=z_t-z_{t-\ell},\quad \ell\in\{1,5,10\}\ \text{s}.
+\end{equation}
+The first slope gives equal weight to each price level and measures bp per unit
+of cumulative depth share. The second uses bp per 1,000 reported units.
+The change formula applies to each named replay slope feature \(z_t\).
+
+\subhead{Hold the inputs in common until a variant adds slopes}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.20in}X@{}}
+\toprule
+Static base & Full spread in bp, log bid and ask depth, depth imbalance,
+ both side concentrations, best-ask share and ask curvature.\\[2pt]
+Replay base & Static base plus the current full-target sweep cost, \(Q/D_t^a\),
+ latest one-second midpoint log return, trailing 10-second population return standard
+ deviation, and sine and cosine of New York time of day.\\[2pt]
++ Slope levels & Add both raw slopes and both quantity-normalized slopes.
+ Replay also adds asymmetry, the normalized ask slope minus bid slope,
+ divided by their sum.\\[2pt]
++ Levels and changes & Keep the levels and add all five replay slope changes for
+ each of the three lags.\\
+\bottomrule
+\end{tabularx}\par}
+Imbalance is \((D^b-D^a)/(D^b+D^a)\). Side concentration is
+\(\sum_j(\omega_j^s)^2\) and best-ask share is \(\omega_1^a\).
+Ask curvature is twice the quadratic coefficient \(\gamma_2\) in the
+least-squares fit of \(d_j^a\) on \(1,u_j^a,(u_j^a)^2\).
+The replay scales its lead as \(h/10\). The dollar refits also include \(\log Q_t\). In training,
+\(Q_t=\operatorname{floor}_{12}(B_{\rm USD}/m_t)\). For each arrival the replay
+fixes \(Q=\operatorname{floor}_{12}(B_{\rm USD}/m_0)\) for the whole buy, where
+\(\operatorname{floor}_{12}\) rounds down to 12 decimal places.
+
+\subhead{Make each prediction available in time for the decision}
+Fit before validation. For replay, the last training label must precede the
+start of validation history. Validation labels and the recorded fitting-time
+allowance must finish before the full test history starts.
+Each variant uses the same eligible origins and known inputs at the decision.
+The expected future price move is zero. Observed later quotes supply the
+training labels and measure realized replay cost.
+
+\band{\textbf{What adding slopes tests.} The base already sees other measures
+of book shape. The comparisons isolate the incremental value of explicit
+slope levels and their recent changes within each model family.}

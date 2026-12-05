@@ -1,0 +1,5 @@
+# Preserve the original evidence digests and pinned research-source bytes.
+submission_data/*.csv -text
+papers/latex/data/*.csv -text
+research/liquidity_aware_hedging/**/*.py -text
+tests/orderbook/*.py -text

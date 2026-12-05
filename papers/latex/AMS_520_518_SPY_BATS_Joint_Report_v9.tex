@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.76in,bottom=.73in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,graphicx,microtype}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage{xcolor,hyperref,fancyhdr,attachfile2}
+\definecolor{ink}{HTML}{162A40}
+\definecolor{muted}{HTML}{486076}
+\definecolor{accent}{HTML}{087A76}
+\definecolor{wash}{HTML}{E7F3F1}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Learning to Pace a SPY Purchase},pdfauthor={Michael Perez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt}
+\setlength{\headheight}{15pt}
+\setlength{\fboxsep}{9pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted} SPY / BATS}
+\fancyhead[R]{\small\color{muted} AMS 520 / AMS 518}
+\fancyfoot[L]{\footnotesize\color{muted} Michael Perez}
+\fancyfoot[C]{\footnotesize\hyperref[sec:talk-guide]{Speaking guide}\quad
+  \hyperref[sec:talk-guide-results]{Results guide}}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\heading}[2]{{\small\sffamily\bfseries\color{accent}#1\par}%
+  {\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\band}[1]{\par\vspace{2pt}\noindent\colorbox{wash}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\vspace{2pt}}
+\newcommand{\figureblock}[3]{\par\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#1\linewidth]{figures/#2.pdf}\captionof{figure}{#3}
+  \end{minipage}\par}
+
+\begin{document}
+\color{ink}
+
+\pdfbookmark[1]{Literature, study map and summary}{overview}
+{\small\sffamily\bfseries\color{accent} AMS 520 AND AMS 518 JOINT PROJECT\par}
+{\fontsize{29}{32}\selectfont\bfseries Learning to Pace a SPY Purchase\par}
+{\large\color{muted} Order-book costs, execution schedules and risk in basis points\par}
+{\small\textbf{Michael Perez}\quad|\quad Fall 2026\quad|\quad December 5, 2026\\
+AMS 520 --- Machine Learning in Quantitative Finance\\
+AMS 518 --- Advanced Stochastic Models, Risk Assessment, and Portfolio Optimization\par}
+\vspace{3pt}{\color{muted}\hrule}\vspace{2pt}
+
+\subhead{What the literature establishes}
+\textbf{Depth and its placement matter.} Ahn, Bae and Chan found feedback between
+depth and transitory volatility. N{\ae}s and Skjeltorp linked full-book slope to
+same-day volatility. Duong and Kalev and Valenzuela et al.\ showed that features
+of the book can inform future volatility in their settings~\cite{ahn,naes,duong,valenzuela}.
+We use our own slope, price distance per unit fraction of displayed depth.
+
+\textbf{Pacing balances impact and waiting risk.} Almgren and Chriss
+formalized this trade-off. Empirical power-law studies motivate simple curve
+benchmarks~\cite{almgren,almgrenimpact,toth}. Their trading-rate or metaorder
+impact differs from our target, the quoted cost of buying a fraction of one book.
+
+\textbf{Pressure, recovery and tail loss are separate.} Cont, Kukanov and Stoikov
+found short-run price changes track order-flow imbalance, with stronger responses
+in shallower books. Obizhaeva and Wang show why liquidity recovery matters for pacing.
+We evaluate replay tails with weighted CVaR and separately vary assumed pressure and
+decay~\cite{cont,obizhaeva,cvar,cvar-general}. \hyperref[sec:literature-map]{Literature map, pp.~29--30}
+
+\subhead{What this study tests}
+The October proposal asked about future volatility and jumps. This final study
+asks a narrower question. \textbf{Does adding bid and ask slopes improve quoted
+SPY purchase cost estimates, and do better estimates lead to better pacing?}
+AMS 520 compares with and without slope on the same books and sizes and tests
+whether fixed-shape curves describe quoted costs. AMS 518
+compares policies at the same starts, deadlines and fill checks, with the
+directional price forecast fixed at zero. \hyperlink{page.3}{Models, pp.~3--5}
+\quad\hyperlink{page.8}{Risk, pp.~8--10}
+
+\subhead{Executive Summary}
+\textbf{AMS 520.} Adding slope reduced same-book cost RMSE by 8.30\% for state
+power and 13.98\% for monotone marginal. Both improved on all five held-out dates.
+\hyperlink{page.3}{Held-out comparison, p.~3}
+
+\textbf{AMS 518.} On the same 35 starts across five dates, fastest feasible
+led completion in all 12 matched size--deadline tests and had the lowest
+95\% CVaR in 11. At \$750K/15 min, monotone with slopes averaged 6.851 bp in the
+worst 5\% of weighted costs versus 7.055 bp for fastest, with 23 versus 33
+completions. Omitting either of two dates reverses the ranking.
+\hyperlink{page.12}{Matched results, pp.~12--13} \quad
+\hyperref[sec:date-omission]{Date sensitivity, p.~28}
+
+\band{\textbf{Takeaway.} In this sample, slope improved cost estimates and yielded no
+reliable pacing advantage. The historical quotes cannot isolate our own
+buying pressure. Two \$5M starts lacked verified deadline marks, so CVaR is unavailable.}
+
+\noindent\hyperref[sec:talk-guide]{15-minute speaking guide (pp.~26--27)}\quad
+\hyperref[sec:model-index]{Model index (p.~\pageref*{sec:model-index})}\quad
+\hyperref[sec:notation-book]{Notation (pp.~\pageref*{sec:notation-book}--\pageref*{sec:notation-risk})}
+
+\newpage
+\pdfbookmark[1]{AMS 520. Cost models and decisions}{models}
+\input{ml.tex}
+\input{replay_detail.tex}
+
+\newpage
+\pdfbookmark[1]{AMS 520. Observed acquisition paths}{paths}
+\heading{AMS 520 \quad PACING RESULTS}{A cost model changes when inventory is acquired}
+At a 30-minute deadline, an even schedule would aim for \(200/30=6.67\) units per minute.
+The learned controllers use the same elapsed-time quota, then choose the sizes and timing of
+children within short planning blocks. The benchmark from current-book persistence uses the
+same controller and substitutes the current walking-cost curve for the learned forecasts.
+
+\figureblock{.99}{pacing_path}{Mean cumulative \emph{simulated fills} across all 53 common starts.
+Selected policies are shown. A purchase with no fill by a given timestamp contributes zero.
+Each scenario uses its actual qualified fill timestamps, and missing intervals add no fills.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+30-minute policy & By 5 min & By 15 min & By 30 min & Units/min\\
+\midrule
+Fastest feasible & 183.02 & 191.51 & 193.40 & 6.45\\
+Paced buying & 12.89 & 40.14 & 136.77 & 4.56\\
+Current-book persistence & 32.36 & 95.47 & 179.91 & 6.00\\
+Power, base & 28.26 & 87.97 & 177.64 & 5.92\\
+Monotone, levels + changes & 32.40 & 93.30 & 179.03 & 5.97\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Mean reported units acquired. The final column divides final quantity by the
+full 30 minutes. Read the early columns to distinguish rapid buying from a similar final rate.}
+\end{center}
+
+The monotone model with slope changes entered the optimizer on 19,673 of 83,943 decision rows,
+including decisions that chose to wait. It entered at least once on each of its 53 starts.
+Fallback to paced buying accounts for 1,234 rows. The remaining rows include occasions when the
+policy had no purchase due at its next quota. Model use and filling are separate events.
+
+\newpage
+\pdfbookmark[1]{AMS 518. Cost, waiting and tail measures}{risk}
+\heading{AMS 518 \quad RISK MODEL}{What makes a paced purchase expensive?}
+The simulation allocates \(1.01\,Qm_0\) in research cash. It uses \(Q=200\), deadlines of 5, 10,
+15 and 30 minutes, a child cap of 25 units or 5\% of displayed ask depth if lower, plus the
+available-liquidity and cash constraints. Fees and the planner's inventory-risk penalty are zero.
+A simulated fill needs a qualified next one-second book in the same capture, generation and
+episode. Guarded continuation carries cash and residual across qualified recording breaks
+within the same run and clock epoch. Strict stop ends at a capture boundary.
+
+\subhead{Implementation shortfall in basis points}
+For each simulated fill \(j\), let \(q_j\) be its size, \(p_j\) its average fill price, \(m_j\)
+its midpoint, and \(a_{1,j}\) its best ask. Let \(R_T=Q-\sum_j q_j\) remain at cutoff \(T\).
+We compare to the arrival price \(m_0\). For a verified valuation midpoint \(m_M\),
+\begin{align}
+ L(T;M)=\frac{\kappa }{Qm_0}\Bigg[
+ \sum_j q_j\Big\{
+ \underbrace{m_j-m_0}_{\text{timing}}+
+ \underbrace{a_{1,j}-m_j}_{\text{spread}}+
+ \underbrace{p_j-a_{1,j}}_{\text{walking}}
+ \Big\}+
+ \underbrace{R_T(m_M-m_0)}_{\text{unfinished target}}\Bigg].
+ \label{risk:loss}
+\end{align}
+Dividing by \(Qm_0\), the full target's arrival value, puts different parent sizes on the
+same cost scale in bp. A larger value is worse for a buy. For unfinished buys, the final term
+values the remainder at a verified midpoint. Fill cutoffs stay fixed. Marks use each policy's
+deadline \(M=T\), with \(M=30\) minutes as a common-mark sensitivity.
+
+\subhead{Waiting ties the schedule to price risk}
+Let \(A_2=\int_0^T(R_t/Q)^2\,dt\). Under a drift-free arithmetic Brownian price in
+arrival basis points with constant volatility \(\sigma\) in bp per square-root second and
+a deterministic schedule, the timing-risk variance is \(\sigma^2 A_2\) for a purchase fully
+valued at \(T\). For ideal even buying, \(A_2=T/3\).
+This is the volatility-exposure mechanism in the execution framework of
+Almgren and Chriss~\cite{almgren}. For the data-dependent replay, we measure exposure on
+actual simulated paths and compute risk from observed scenario losses.
+
+\subhead{VaR and CVaR answer different risk questions}
+A date with \(n_d\) scenarios gets weight \(1/D\); a case that day gets \(w_i=1/(D n_d)\).
+VaR$_{.95}$ is the weighted 95th percentile. CVaR$_{.95}$ averages the worst 5\% of
+weighted cost, including fractional weight at the cutoff~\cite{cvar}.
+\begin{equation}
+ \widehat{\mathrm{CVaR}}_{.95}=\min_z\left[z+\frac{1}{.05}\sum_i w_i(L_i-z)_+\right].
+ \label{risk:cvar}
+\end{equation}
+We evaluate VaR and CVaR after replay. These are outcome metrics.
+\hyperref[sec:risk-derivation]{See the weighted cutoff and a worked example}.
+
+\newpage
+\pdfbookmark[1]{AMS 518. Comparable policy risks}{tails}
+\heading{AMS 518 \quad COMPLETION AND TAIL COST}{Fastest feasible has the lowest observed tail cost}
+Completion uses every one of the 53 starts on eight dates. Marked cost uses the same
+39 starts on six dates with qualified terminal quotes for all nine policies and four
+deadlines. The loss comparison weights each of those six dates equally.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+30-minute policy & Completed & Units/min & Mean & VaR$_{.95}$ & CVaR$_{.95}$\\
+\midrule
+Fastest feasible & 51/53 & 6.45 & $-0.06$ & 1.47 & 3.58\\
+Paced buying & 12/53 & 4.56 & $-6.25$ & 9.22 & 11.15\\
+Current-book persistence & 42/53 & 6.00 & $-3.27$ & 8.02 & 10.25\\
+State power, base & 35/53 & 5.92 & $-3.51$ & 7.97 & 10.41\\
+State power, levels & 37/53 & 5.92 & $-3.29$ & 8.01 & 10.58\\
+State power, levels + changes & 40/53 & 5.95 & $-3.40$ & 7.98 & 10.34\\
+Monotone marginal, base & 40/53 & 5.87 & $-3.24$ & 7.95 & 10.57\\
+Monotone marginal, levels & 41/53 & 5.95 & $-3.26$ & 7.95 & 10.38\\
+Monotone marginal, levels + changes & 41/53 & 5.97 & $-3.28$ & 7.99 & 10.30\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Guarded continuation. Units/min is the full-deadline realized rate averaged
+across all starts. Mean, VaR and CVaR are in arrival bp on the common marked sample.}
+\end{center}
+
+\figureblock{.95}{cvar_by_deadline}{95\% CVaR for selected policies, with each unfinished
+target valued at its scenario's same verified 30-minute midpoint. The underlying fill cutoffs
+remain 5, 10, 15 and 30 minutes. The source bundle reports all nine policies at each cutoff.}
+
+At 30 minutes, the best learned tail estimate is 10.30 bp for monotone levels plus changes.
+Its tail draws on four cases across three dates. Persistence scores 10.25 bp.
+The time-paced policy's mean of \(-6.25\) bp includes \(-4.17\) bp from the
+unfinished-target mark. Its normalized squared wait exposure averages 1,178 seconds across
+all 53 starts, compared with 673 for monotone levels plus changes and 98 for fastest
+feasible. Under strict stop, the respective completion counts are 3, 4 and 50. Longer
+schedules depend on when eligible books return after breaks.
+
+\newpage
+\input{tail_detail.tex}
+\newpage
+\pdfbookmark[1]{The completed-purchase test at 200 units}{completed-test}
+\heading{AMS 520 / AMS 518 \quad 200-UNIT REPLAY}{Do the cost gains survive matching on completion?}
+The cost and tail tables value unfinished targets. To isolate outcomes when every compared
+policy completes, we also match the same obligations under all six learned policies and fastest
+feasible at all four cutoffs. The result is 14 purchases on three dates, reused
+in 392 policy--deadline rows. Time-paced buying and current-book persistence
+sit outside this completed-purchase comparison.
+
+\subhead{Test slope on the identical completed purchases}
+At 30 minutes, adding slope levels to the power family increases date-balanced mean
+shortfall by \(0.0623\) bp. Adding levels to the monotone family reduces it by \(0.1112\) bp,
+of which \(0.1128\) bp is more favorable timing, offset by \(0.0016\) bp of spread.
+Adding both levels and changes gives \(+0.0344\) bp for power and \(-0.0503\) bp for monotone.
+All matched learned fills in this comparison stay at the best ask, so their walking difference
+is zero. Better fits to deep-book cost had little opportunity to improve actual walking cost
+in these capped replays.
+
+To test the paired mean difference, the archived inference flips the signs of date-level
+contrasts under independent, sign-symmetric date effects. Three dates give a minimum
+two-sided \(p=2/2^3=.25\). Across the 24 feature contrasts, all Holm-adjusted \(p\)-values are
+1. The sample is too small for the prespecified confidence intervals.
+
+\band{\textbf{Joint answer.} The order-book slope improves same-time cost estimation.
+Using slope to pace the later purchase changes when inventory is acquired. This replay
+shows no reliable reduction in acquisition cost or tail risk relative to strong benchmarks.}
+
+\subhead{What is measured}
+Counts describe the complete set of starts; cost and statistical comparisons have their own
+matching conditions. Only two or three dates contribute to each illustrated 30-minute tail.
+The replay uses one venue's displayed quotes under historical market conditions. Hidden liquidity,
+queue position, own-order market response and multi-asset allocation lie outside this experiment.
+Extending to a portfolio of several assets would require synchronized depth and a joint risk model.
+
+\subhead{Why test larger targets?}
+At 200 units, small children often fit at the best ask. The next test keeps
+the same fill rules and asks whether the ranking changes when the target is
+large enough to draw on more displayed depth and require more fill opportunities.
+
+\newpage
+\input{matched_main.tex}
+\input{pressure_and_conclusion.tex}
+\input{matched_appendix.tex}
+\input{model_index.tex}
+\input{model_math.tex}
+\input{risk_math.tex}
+\input{notation_index.tex}
+\input{talk_guide.tex}
+\input{date_omission.tex}
+\input{literature_map.tex}
+\end{document}
+
+

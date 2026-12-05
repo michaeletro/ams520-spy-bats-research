@@ -1,0 +1,104 @@
+\newpage
+\phantomsection\label{sec:literature-map}
+\pdfbookmark[1]{Literature map. From the October proposal}{literature-map}
+\heading{RESEARCH CONTEXT}{What the project took from the literature}
+The October proposal examined whether observed book slope improved forecasts of realized
+variance and bipower variation. The completed study uses the same principle of testing
+whether book shape adds information, with a different target. It estimates the quoted cost
+to buy SPY and tests whether the estimate improves a schedule. It holds the directional
+price forecast at zero. Bracketed identifiers below match the October proposal's references.
+The author and year links open the papers.
+
+\newcommand{\mapentry}[3]{\textbf{\href{#2}{#1}} & #3\\[3pt]}
+\newenvironment{literaturetable}{\begingroup\small\setlength{\tabcolsep}{0pt}%
+\renewcommand{\arraystretch}{1.08}\tabularx{\linewidth}
+{@{}>{\raggedright\arraybackslash}p{.30\linewidth}@{\hspace{.035\linewidth}}>{\raggedright\arraybackslash}X@{}}}
+{\endtabularx\endgroup}
+
+\subhead{Book depth and shape}
+\begin{literaturetable}
+\mapentry{[21] Gould et al. (2013)}{https://doi.org/10.1080/14697688.2013.803148}
+{The survey distinguishes book liquidity from executions. Our sweep walks the displayed asks.}
+\mapentry{[1] Ahn et al. (2001)}{https://doi.org/10.1111/0022-1082.00345}
+{Hong Kong depth rose after increases in transitory volatility. Volatility declined after increases in depth. We treat depth as an evolving state.}
+\mapentry{[2] N{\ae}s--Skjeltorp (2006)}{https://doi.org/10.1016/j.finmar.2006.04.001}
+{Full-book slope was associated with contemporaneous volatility and trading activity in Oslo. We test the added value of our ten-level distance-on-depth slope for quoted cost.}
+\mapentry{[3] Duong--Kalev (2014)}{https://doi.org/10.1016/j.intfin.2014.02.004}
+{Broker anonymity changed how informative institutional limit orders were about future volatility. We use anonymous displayed depth and make no participant-level inference.}
+\mapentry{[4] Valenzuela et al. (2015)}{https://doi.org/10.1016/j.finmar.2015.03.001}
+{An aggregate relative-depth principal component predicted volatility. We retain the idea of testing the placement of depth and use side-specific slopes.}
+\mapentry{[24] Tian et al. (2019)}{https://doi.org/10.1016/j.eneco.2019.04.026}
+{Order-book information was studied for crude oil futures volatility. Our estimates concern one ETF and one displayed venue.}
+\end{literaturetable}
+
+\subhead{Volatility dynamics and measurement in the original proposal}
+\begin{literaturetable}
+\mapentry{[6] Malec (2016)}{https://doi.org/10.2139/ssrn.2785615}
+{Semiparametric intraday GARCH motivated controlling for time-of-day volatility.}
+\mapentry{[16] Corsi (2009)}{https://doi.org/10.1093/jjfinec/nbp001}
+{HAR-RV motivated a volatility benchmark with predictors at multiple time scales.}
+\mapentry{[22] Andersen et al. (2003)}{https://doi.org/10.1111/1468-0262.00418}
+{Realized volatility from high-frequency returns motivated the original total-variation target.}
+\mapentry{[23] Zhang et al. (2005)}{https://doi.org/10.1198/016214505000000169}
+{Two-scale estimation separates integrated volatility from microstructure noise.}
+\mapentry{[14] Barndorff-Nielsen and Shephard (2006)}{https://doi.org/10.1093/jjfinec/nbi022}
+{Bipower variation supplied the proposed continuous-variation proxy and a basis for jump tests.}
+\mapentry{[7] Andersen et al. (2007)}{https://doi.org/10.1162/rest.89.4.701}
+{The distinction between jump and continuous variation motivated separate forecast targets.}
+\mapentry{[15] Corsi et al. (2010)}{https://doi.org/10.1016/j.jeconom.2010.07.008}
+{Threshold bipower variation further motivated checking how jumps affect measurement and forecasts.}
+\end{literaturetable}
+
+\noindent\hyperlink{page.30}{Continue to forecasting, pressure and execution risk}
+\hfill\hyperlink{page.1}{Return to the study map}
+
+\newpage
+\pdfbookmark[1]{Literature map. Forecasting, execution and tail risk}{literature-map-2}
+\heading{RESEARCH CONTEXT}{Forecasting, execution and tail risk}
+
+\subhead{Forecast comparison and jump research in the October proposal}
+\begin{literaturetable}
+\mapentry{[8] Patton (2011)}{https://doi.org/10.1016/j.jeconom.2010.03.034}
+{Proxy noise can distort volatility forecast rankings. Our RMSE measures a reproducible quote sweep rather than latent volatility.}
+\mapentry{[9] Rahimikia--Poon (2026)}{https://doi.org/10.1002/ijfe.70239}
+{Their volatility study adds book and news inputs. We compare incremental book features with the same forecast target and held-out books.}
+\mapentry{[26] Rahimikia--Poon (2026)}{https://doi.org/10.1016/j.jempfin.2026.101739}
+{Machine-learning benchmarks informed the original forecast comparison. We fit two cost families and compare them against simpler controls.}
+\mapentry{[25] Kolm et al. (2023)}{https://doi.org/10.1111/mafi.12413}
+{Transformed flow inputs and horizon-specific return tests motivated careful feature timing. Our short horizons forecast liquidity cost.}
+\mapentry{[10] Christensen et al. (2014)}{https://doi.org/10.1016/j.jfineco.2014.07.007}
+{Market microstructure can make high-frequency moves look like jumps. The final study does not assign jump labels.}
+\mapentry{[11] Zheng et al. (2013)}{https://arxiv.org/abs/1204.1381}
+{Their limit-order-book jump classifier motivated a conditional extension in the original proposal.}
+\mapentry{[12] M\"akinen et al. (2019)}{https://arxiv.org/abs/1810.10845}
+{Their attention-based jump-arrival model is a prior example for that extension.}
+\mapentry{[13] Kong et al. (2021)}{https://doi.org/10.1002/for.2721}
+{Their jump forecasts combine liquidity and technical indicators. This study evaluates acquisition shortfall instead.}
+\mapentry{[27] Koenker--Bassett (1978)}{https://doi.org/10.2307/1913643}
+{Regression quantiles motivated the proposal's decision loss. The final study measures the realized replay tail using scenario weights.}
+\end{literaturetable}
+
+\subhead{Order flow, execution and tail risk}
+\begin{literaturetable}
+\mapentry{[5] Cont et al. (2014)}{https://doi.org/10.1093/jjfinec/nbt003}
+{Short-run price changes tracked best-quote order-flow imbalance, with a stronger response at lower depth. Quote removals alone cannot identify buyer-initiated executions.}
+\mapentry{Almgren--Chriss (2001)}{https://doi.org/10.21314/JOR.2001.041}
+{Their execution frontier balances impact cost and price risk. We compare completion and the price exposure of unbought shares.}
+\textbf{\href{https://www.cis.upenn.edu/~mkearns/finread/costestim.pdf}{Almgren et al. (2005)}\newline
+\href{https://doi.org/10.1103/PhysRevX.1.021006}{T\'oth et al. (2011)}} &
+Trading-rate and metaorder-size impact power laws motivate simple comparators.
+Our controls fit a quoted sweep as a function of displayed depth consumed.\\[3pt]
+\textbf{\href{https://doi.org/10.1016/j.finmar.2012.09.001}{Obizhaeva--Wang (2013)}\newline
+\href{https://doi.org/10.1080/14697680802595700}{Alfonsi et al. (2010)}} &
+Resilience and general book shape inform execution models.
+We vary pressure and recovery assumptions while leaving simulated fills fixed.\\[3pt]
+\textbf{Rockafellar--Uryasev\newline
+\href{https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf}{(2000)}
+\quad\href{https://doi.org/10.1016/S0378-4266(02)00271-6}{(2002)}} &
+Their CVaR formulation and discrete-loss extension support averaging the worst weighted outcomes with fractional mass at the cutoff.\\[3pt]
+\end{literaturetable}
+
+{\small The execution and tail references without October numbers supplement the proposal.
+Its broker documentation [17--20] and course syllabi [28--29] are supporting materials.\par}
+
+

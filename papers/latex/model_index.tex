@@ -1,0 +1,57 @@
+\newpage
+\pdfbookmark[1]{Model and benchmark index}{model-index}
+\phantomsection\label{sec:model-index}
+\heading{REFERENCE \quad MODEL INDEX}{Models, benchmarks and symbols}
+
+\subhead{Six learned liquidity models}
+Each column adds inputs to the one before it. The static check compares
+the base and slope versions on the current book. The pacing study refits
+all three input sets per family to forecast walking cost 1--10 seconds ahead.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+\textbf{Family and fit} & \textbf{Base} & \textbf{+ Slope levels} & \textbf{+ Levels and changes}\\
+\midrule
+\hyperref[eq:fit-power]{State power} & Book features & Add slope levels & Add past slope changes\\
+\hyperref[eq:fit-marginal]{Monotone marginal} & Book features & Add slope levels & Add past slope changes\\
+\bottomrule
+\end{tabularx}\par}
+\noindent
+\hyperref[sec:fit-derivation]{Fitting derivations, p.~\pageref*{sec:fit-derivation}}
+\hfill \hyperref[sec:feature-definitions]{Full input definitions, p.~\pageref*{sec:feature-definitions}}
+
+\subhead{Four controls for the static cost test}
+All four use the current half-spread \(L_t\). Each fitted amplitude is shared across
+books in its training fold. Write \(\widehat F_t(x)\) for normalized total cost.
+The test scores average cost \(\widehat F_t(x)/x\) at positive sizes.
+\phantomsection\label{sec:static-controls}
+\begin{equation}\label{eq:static-controls}
+\begin{aligned}
+ \text{Spread only}\quad    & \widehat F_t(x)=L_tx, &
+ \text{Linear marginal}\quad &\widehat F_t(x)=L_tx+A_2^{\rm glob}x^2,\\
+ \text{Square-root average}\quad &\widehat F_t(x)=L_tx+A_{3/2}^{\rm glob}x^{3/2}, &
+ \text{Global fitted power}\quad &\widehat F_t(x)=L_tx+A_*^{\rm glob}x^{p_*}.
+\end{aligned}
+\end{equation}
+Dividing the square-root control by \(x\) gives the \(x^{1/2}\) term.
+The global fitted power selects \(p_*\) using chronological validation.
+
+\subhead{Three controls for the pacing test}
+\hyperref[sec:pace-controls]{Fastest feasible, time-paced buying and current-book persistence}
+share the same fill checks. Only the 200-unit replay includes persistence.
+The dollar replay uses the six learned variants, fastest feasible and time-paced buying.
+The \hyperref[sec:optimizer]{dynamic program} connects fitted costs to the next request.
+
+\subhead{Risk models and diagnostics}
+\hyperref[risk:loss]{Marked shortfall} values simulated fills and any residual.
+\hyperref[sec:risk-derivation]{Weighted VaR, CVaR and paired inference}
+explain tail loss and the test of paired mean cost. The same section derives
+waiting exposure under the constant-volatility model.
+\hyperref[eq:price-pressure]{Assumed price pressure} reprices fixed paths.
+The separate \hyperref[sec:quote-response]{quote-removal check} studies an association in displayed quotes.
+
+\band{\textbf{Notation.}\quad
+\hyperref[sec:notation-book]{Book and fit, p.~\pageref*{sec:notation-book}}\quad
+\hyperref[sec:notation-pacing]{Pacing and cost, p.~\pageref*{sec:notation-pacing}}\quad
+\hyperref[sec:notation-risk]{Risk and pressure, p.~\pageref*{sec:notation-risk}}}

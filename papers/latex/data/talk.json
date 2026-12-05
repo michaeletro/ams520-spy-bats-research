@@ -1,0 +1,186 @@
+[
+  {
+    "slide": 1,
+    "start": "00:00",
+    "end": "00:16",
+    "pdf": "p. 1",
+    "title": "The question",
+    "cue": "Suppose we have cash and a fixed amount of SPY to buy. How much should we buy now, and how much should we leave for later? I’ll start with what the literature tells us."
+  },
+  {
+    "slide": 2,
+    "title": "What the literature established",
+    "pdf": "p. 1; pp. 29–30",
+    "cue": "Ahn and colleagues show that depth responds to market conditions. Næs and Skjeltorp link book slope to trading and volatility. Almgren and Chriss frame the tradeoff between impact and the risk of waiting. Cont and colleagues relate short-run price changes to order-flow imbalance and depth. Together these papers motivate looking at book shape and how long a purchase takes.",
+    "start": "00:16",
+    "end": "00:47"
+  },
+  {
+    "slide": 3,
+    "title": "What this study tests",
+    "pdf": "p. 1; pp. 3–5; p. 8",
+    "cue": "For AMS 520, I compare two cost models with simpler benchmarks and use six variants for pacing. For AMS 518, each policy faces the same starts, deadlines, and size caps. I compare completion and average loss in the worst five percent. Our quotes cannot identify aggressive buys, so I test assumed price pressure separately.",
+    "start": "00:47",
+    "end": "01:17"
+  },
+  {
+    "slide": 4,
+    "start": "01:17",
+    "end": "01:40",
+    "pdf": "p. 1; p. 3; pp. 12–13",
+    "title": "Executive summary",
+    "cue": "Adding slopes lowered cost error in both families. Fastest feasible led completion in all twelve matched tests and had the lowest tail cost in eleven. At seven hundred fifty thousand dollars and fifteen minutes, the lower tail cost came with fewer finishes."
+  },
+  {
+    "slide": 5,
+    "start": "01:40",
+    "end": "02:19",
+    "pdf": "p. 2, Eq. (1), Fig. 1",
+    "title": "Walk the ask ladder",
+    "cue": "Start at the cheapest ask. The first 50 units sit one basis point above the midpoint and the next 50 sit two basis points above it. Buying 100 units costs an average of 1.50 basis points above the midpoint. This illustrative sweep is what the two models are learning to approximate. I divide the extra dollars by what this order would cost at the midpoint so I can compare orders of different sizes. Kappa converts that fraction into basis points."
+  },
+  {
+    "slide": 6,
+    "start": "02:19",
+    "end": "03:11",
+    "pdf": "p. 2, Eqs. (1)–(3); p. 20, Eqs. (12)–(13)",
+    "title": "Compare the curve shapes",
+    "cue": "In the equations, x is the fraction of displayed ask depth we buy. Both fitted curves start with the half-spread. State power uses a smooth term with a validation-selected exponent, while monotone marginal adds up rising costs over size intervals. At two-thirds of this illustrative book, dividing each total by x gives 1.67 basis points for power and 1.50 for monotone marginal."
+  },
+  {
+    "slide": 7,
+    "start": "03:11",
+    "end": "03:48",
+    "pdf": "p. 5, Eq. (7); p. 19, Eq. (11)",
+    "title": "Name the benchmarks",
+    "cue": "The four cost benchmarks use the same half-spread and vary how the extra cost grows with size. The replay has three pacing benchmarks: fastest feasible takes the safe cap, time-paced buying divides what remains by the remaining slots subject to that cap, and persistence feeds the current curve into every planning slot."
+  },
+  {
+    "slide": 8,
+    "start": "03:48",
+    "end": "04:25",
+    "pdf": "p. 3, Fig. 2; p. 21, Eq. (14)",
+    "title": "Compare held-out cost error",
+    "cue": "Slope measures how quickly prices move away from the midpoint as depth accumulates. Read each pair of bars within a family: adding slopes lowered held-out current-cost error by 8.30 percent for state power and 13.98 percent for monotone marginal. Both families improved on all five test dates. Next I’ll ask whether a better curve changes a real decision in the replay."
+  },
+  {
+    "slide": 9,
+    "start": "04:25",
+    "end": "05:06",
+    "pdf": "p. 4, Eq. (4); p. 21, Eq. (14)",
+    "title": "Forecast near-term liquidity",
+    "cue": "Now I refit both curves to the extra cost of deeper asks one to ten seconds later. Here u is a fraction of the parent order. Each family uses base features, adds slope levels, or adds levels and recent changes. I use information available at the decision and set expected directional price change to zero."
+  },
+  {
+    "slide": 10,
+    "start": "05:06",
+    "end": "06:03",
+    "pdf": "p. 4, Eq. (5); p. 5, Eq. (6)",
+    "title": "Turn a forecast into an order",
+    "cue": "The quota equation asks how many units the schedule should have acquired by the end of this short block. The optimizer adds the cost of a possible child to the cheapest way to finish the quota from there. I submit only the first planned action. The next qualified book determines whether any buy request fills, and then the policy replans."
+  },
+  {
+    "slide": 11,
+    "start": "06:03",
+    "end": "06:42",
+    "pdf": "p. 6, Fig. 3",
+    "title": "Compare six forecast curves",
+    "cue": "As the animation runs, keep your eye on the dark observed curve in each model panel. Each panel overlays three forecasts for the same horizon and size, and both use the same observed book. Some curves nearly overlap, but a small cost difference between adjacent time slots can change the next request."
+  },
+  {
+    "slide": 12,
+    "start": "06:42",
+    "end": "07:20",
+    "pdf": "p. 5, October 27 example; p. 6, Fig. 3",
+    "title": "Show why two policies waited",
+    "cue": "At this decision all six learned policies had five units due. The monotone base forecast tied across slots, so the optimizer took the first slot. With slope levels and changes, the model priced the next slot lower, so it waited and replanned. Both simulated five-unit fills paid $769.30 at the best ask, one second apart."
+  },
+  {
+    "slide": 13,
+    "start": "07:20",
+    "end": "08:00",
+    "pdf": "p. 7, Fig. 4 and Table 1",
+    "title": "Trace the buying paths",
+    "cue": "At minute five, fastest feasible had acquired 183 units on average, monotone with changes 32, and time-paced buying 13. Each line averages the same 53 starts, and starts with no fills contribute zero. The different paths tell us how much inventory each policy leaves exposed as the market moves."
+  },
+  {
+    "slide": 14,
+    "start": "08:00",
+    "end": "08:48",
+    "pdf": "p. 8, Eq. (8); pp. 23–24",
+    "title": "Measure the whole purchase",
+    "cue": "The equation compares every purchase to its arrival midpoint. The executed part reflects midpoint movement, the spread I pay, and any extra cost from walking deeper into the asks. If units remain, I value them at a verified midpoint and divide the overall cost by the arrival notional. That valuation keeps an unfinished purchase in the risk comparison without creating a fill."
+  },
+  {
+    "slide": 15,
+    "start": "08:48",
+    "end": "09:46",
+    "pdf": "p. 8, Eq. (9); p. 22, Eq. (15)",
+    "title": "Explain VaR and CVaR",
+    "cue": "VaR is the loss cutoff at the weighted 95th percentile. CVaR averages the worst five percent of weighted losses, taking only the required weight at that cutoff. Each date gets the same total weight. In the waiting model, the square of the fraction still unbought determines exposure to price movement, so waiting with most of the order matters more."
+  },
+  {
+    "slide": 16,
+    "start": "09:46",
+    "end": "10:39",
+    "pdf": "p. 9, Table 2",
+    "title": "Compare completion, mean and tail",
+    "cue": "Fastest feasible finished 51 of 53 starts and had 3.58 basis points of CVaR on the 39 marked starts. Time-paced buying finished 12 and had 11.15 basis points of CVaR. Its favorable mean includes a 4.17 basis point reduction from valuing unbought units. Read that mean together with the number of finishes and the tail."
+  },
+  {
+    "slide": 17,
+    "start": "10:39",
+    "end": "11:12",
+    "pdf": "pp. 9–10, Fig. 5",
+    "title": "Hold the residual mark fixed",
+    "cue": "For this chart I keep each original fill cutoff and value its leftover units at the same verified 30-minute midpoint. Time-paced CVaR still climbs from 7.72 to 11.15 basis points as the allowed purchase time lengthens. Fastest feasible has the lowest observed CVaR at all four cutoffs."
+  },
+  {
+    "slide": 18,
+    "start": "11:12",
+    "end": "11:56",
+    "pdf": "p. 11; p. 22, paired test",
+    "title": "Match completed purchases",
+    "cue": "On the 14 purchases completed by all six learned policies and fastest feasible at every deadline, the learned fills stayed at the best ask, so walking cost contributed zero to these differences. The monotone levels result at 30 minutes came almost entirely from timing. With three dates and all 24 Holm-adjusted p-values equal to one, the paired mean-cost evidence is inconclusive."
+  },
+  {
+    "slide": 19,
+    "start": "11:56",
+    "end": "12:39",
+    "pdf": "p. 12, Fig. 6; pp. 16–17",
+    "title": "Scale up on the same starts",
+    "cue": "For larger targets, both rows use the same 35 starts with verified marks across the four deadlines. Read completion across the top and tail cost across the bottom. Across $500,000, $750,000 and $1.25 million, fastest feasible completed the most at all 12 size-deadline pairs and had the lowest CVaR in 11."
+  },
+  {
+    "slide": 20,
+    "start": "12:39",
+    "end": "13:22",
+    "pdf": "p. 13, Fig. 7; p. 28, Fig. 10",
+    "title": "Test the $750K exception",
+    "cue": "At $750,000 and 15 minutes, monotone with slopes posted 6.851 basis points of CVaR against 7.055 for fastest feasible, with 23 finishes versus 33. Adding slopes to the monotone base changes CVaR by only 0.003 basis points. In the sensitivity chart, removing October 16 or October 20 reverses the full-sample ranking."
+  },
+  {
+    "slide": 21,
+    "start": "13:22",
+    "end": "13:51",
+    "pdf": "p. 13, $5M subsection; p. 17",
+    "title": "Explain the missing $5M tail",
+    "cue": "Only two starts had enough displayed depth at arrival for $5 million. Neither finished, and neither had a verified deadline midpoint at any cutoff. Without a quote to value the unbought units, we have no marked loss observations for CVaR."
+  },
+  {
+    "slide": 22,
+    "start": "13:51",
+    "end": "14:27",
+    "pdf": "p. 14, Eq. (10), Fig. 8; p. 15",
+    "title": "Distinguish assumed pressure",
+    "cue": "Now I ask how much assumed pressure could change the ranking. In the formula an earlier buy adds to the price of later fills, with a 30-second half-life in this chart. The two lines meet fastest feasible at 0.106 and 0.119 basis points per one percent of top-three depth consumed. Those are break-even scenario inputs from fixed fills."
+  },
+  {
+    "slide": 23,
+    "start": "14:27",
+    "end": "15:00",
+    "pdf": "pp. 1, 3, 11, 13–15; index pp. 19–25",
+    "title": "Close with the two findings",
+    "cue": "Slope improved the estimate of displayed cost, and forecasts changed when some orders traded in the replay. Fastest feasible finished the most purchases in every matched size-deadline comparison and usually had lower tail cost. The $750,000 exception was sensitive to the dates included. A live estimate of how aggressively buying moves prices needs matched venue executions."
+  }
+]

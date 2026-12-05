@@ -1,0 +1,34 @@
+\newpage
+\phantomsection\label{sec:date-omission}
+\pdfbookmark[1]{The 750K result after omitting each date}{date-omission}
+\heading{MATCHED DOLLAR REPLAY \quad \$750K AT 15 MINUTES}{Two dates can reverse the tail-cost ranking}
+\hyperref[sec:talk-guide-results]{Return to the speaking guide}\hfill
+\hyperlink{page.13}{Full-sample results and completion}
+
+The full-sample 95\% CVaR is 7.055 bp for fastest feasible and
+6.851 bp for monotone with slope levels. The chart subtracts the latter
+from the former. Each omitted-date row recomputes the two tail averages
+on the same retained purchase starts and gives each remaining date equal weight.
+
+\figureblock{.99}{matched_750k_leave_one_date_out}{Difference in 95\% CVaR
+at \$750K and 15 minutes. Parentheses give the number of common starts retained.
+The first row uses 35 starts over five dates. Each other row uses four dates.
+A positive difference favors monotone with slope levels. The vertical line
+at zero indicates equal CVaR.}
+
+\subhead{What changes across the rows}
+With all dates included, monotone with slope levels has 0.205 bp lower CVaR.
+Omitting October 16 moves the difference to \(-0.637\) bp. Omitting October~20
+moves it to \(-0.975\) bp. In both cases fastest feasible has lower CVaR.
+The sign is unchanged under the other three date omissions.
+
+\band{\textbf{Read both measures.} On the full matched cohort, fastest feasible
+finishes 33 of 35 purchases, compared with 23 for monotone with slope levels.
+The lower full-sample CVaR comes with fewer finishes and depends on which
+dates enter the sample.}
+
+\textbf{Calculation.} Apply the marked loss in \eqref{risk:loss} and the date
+weights and tail definition in \eqref{eq:weighted-var} and \eqref{risk:cvar}
+to each retained sample. The date omissions check sensitivity to sample
+composition. The \hyperref[sec:risk-derivation]{paired mean-cost test} uses a
+different statistic.

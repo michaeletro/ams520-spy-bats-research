@@ -1,0 +1,145 @@
+{
+  "version": "matched-feature-purchasing-v1",
+  "study_date": "2026-11-15",
+  "status": "frozen_before_new_common_cohort_counts_or_effects",
+  "interpretation": "Exploratory post-study reanalysis of already explored data; completion-conditioned policy comparison, not randomized causal effect, own market impact or equivalence test",
+  "parent_index_sha256": "d2e546b83cb7fa74fc63b48a3b247c5efe23c8fb5857d64a669a79322836530b",
+  "parent_delivery_manifest_sha256": "242a611eca480295d65b2ad54fcb16e5584c5302023d3171ecfb80fa6a3a069e",
+  "parent_protocol_sha256": "06ac853c8674e4a7bbb6f372530381ac7d7f6da3c8da68960e9e68daa3cc1c4b",
+  "primary_quantity": 200,
+  "quantities": [
+    100,
+    150,
+    200,
+    225,
+    250
+  ],
+  "deadlines_seconds": [
+    300,
+    600,
+    900,
+    1800
+  ],
+  "primary_mode": "segment_resume_same_run_epoch",
+  "operational_modes": [
+    "strict_stop",
+    "segment_resume_same_run_epoch"
+  ],
+  "primary_track": "discrete_snapshot",
+  "tracks": [
+    "strict_history",
+    "discrete_snapshot"
+  ],
+  "expected_price_change_bps": 0,
+  "risk_bps": 0,
+  "fee_per_child": 0,
+  "new_fits": 0,
+  "new_policy_replays": 0,
+  "original_quality_checks_relaxed": false,
+  "source_starts": 53,
+  "source_dates": 8,
+  "policies": [
+    "power_no_slopes",
+    "power_slopes",
+    "power_slope_changes",
+    "flex_no_slopes",
+    "flex_slopes",
+    "flex_slope_changes"
+  ],
+  "reference_policy": "fastest_feasible",
+  "cohorts": {
+    "joint_all4": {
+      "role": "primary",
+      "members": "all six learned policies plus fastest",
+      "completion": "every member exact-complete at every one of all four deadlines",
+      "identity": "one identical sorted case-ID and original day/start/source identity list for every member and every deadline"
+    },
+    "joint_per_deadline": {
+      "role": "secondary broader joint comparison",
+      "members": "all six learned policies plus fastest",
+      "completion": "every member exact-complete at the stated deadline",
+      "warning": "same models/cases within deadline; cohort may differ across deadlines"
+    },
+    "family_all4": {
+      "role": "secondary within-family fixed-deadline comparison",
+      "members": "the three feature arms of that family plus fastest",
+      "completion": "every family member exact-complete at all four deadlines",
+      "warning": "different family populations cannot be ranked"
+    },
+    "family_per_deadline": {
+      "role": "secondary broader within-family comparison",
+      "members": "the three feature arms of that family plus fastest",
+      "completion": "every family member exact-complete at stated deadline",
+      "warning": "different families/deadlines can have different populations"
+    }
+  },
+  "contrasts": [
+    {
+      "model": "power_slopes",
+      "reference": "power_no_slopes"
+    },
+    {
+      "model": "power_slope_changes",
+      "reference": "power_no_slopes"
+    },
+    {
+      "model": "power_slope_changes",
+      "reference": "power_slopes"
+    },
+    {
+      "model": "flex_slopes",
+      "reference": "flex_no_slopes"
+    },
+    {
+      "model": "flex_slope_changes",
+      "reference": "flex_no_slopes"
+    },
+    {
+      "model": "flex_slope_changes",
+      "reference": "flex_slopes"
+    }
+  ],
+  "estimand": "Within-case cost difference in bp, averaged within each date, then equal across dates; all contrasts use the same cohort membership within their declared comparison",
+  "matching_guards": [
+    "scenario/day/program/case/source/start/Q/arrival identities exact",
+    "all nine original policy rows and all four deadlines required before cohort selection",
+    "exact finite Q=X+R and R==0 completion; no rounded/epsilon completion",
+    "exact A_unfilled+A_held=Q*T",
+    "do not require a future terminal mark for completed cost",
+    "finite matched costs/components required; never silently drop rows",
+    "no filters on model activation/fallback or favorable cost",
+    "preserve every original invalid interval/gap/clock exclusion and source stop",
+    "retain all53 completion/residual/waiting and per-date retention diagnostics"
+  ],
+  "support": "Report per-arm eligible/active/fallback, both-arm and all-six active dates/cases without changing membership",
+  "inference": {
+    "cluster": "date",
+    "reference_test": "exact two-sided signflip of daily paired mean, assumptions independent sign-symmetric date effects not established",
+    "holm_slots": 24,
+    "holm_family": "six feature contrasts times four deadlines, separately per Q/mode/track/cohort-kind; empty contrasts retain slots",
+    "primary": "Q200 joint_all4 across all four deadlines; other cohorts/scenarios/targets exploratory sensitivities",
+    "confidence": 0.95,
+    "bootstrap_replicates": 5000,
+    "seed": 20261115,
+    "minimum_dates": 5,
+    "eligibility": "both compared arms >=5 eligible dates",
+    "bootstrap_only_primary_quantity": true,
+    "tail_levels": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "tail_CI_requires": "both policies >=5 observed tail dates, >=5 effective tail cases, >=5 Kish equivalent cases; otherwise unavailable",
+    "warning": "At most eight dates cannot reach 5 percent with 24-way Holm. Non-rejection is not equality."
+  },
+  "components": [
+    "timing_bps",
+    "spread_bps",
+    "walking_bps",
+    "adverse_bps",
+    "fees_bps"
+  ],
+  "waiting": "All-started completion/residual/held/unfilled exposure and marked-cost sensitivity remain separate; no imputed terminal prices",
+  "scope": "Original10s trained cost horizon, absolute-clock bounded controller and original budget/caps unchanged. Captured quote proxies, not actual executions or identified causal impact.",
+  "created_utc": "2026-11-15T14:19:13.521596+00:00"
+}

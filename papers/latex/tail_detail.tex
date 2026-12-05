@@ -1,0 +1,42 @@
+\pdfbookmark[1]{Risk across pacing schedules}{risk_schedules}
+\heading{AMS 518 \quad RISK ACROSS SCHEDULES}{Where each pacing schedule carries risk}
+\subhead{Read marked mean, VaR and CVaR together}
+The mean marked cost includes simulated fills and the valuation of units still needed.
+For paced buying at 30 minutes, the executed contribution is \(-2.085\) bp and the
+residual mark contributes \(-4.168\) bp, for \(-6.253\) bp overall. Both terms are scaled
+by full arrival notional. A declining midpoint makes the residual valuation favorable
+even without acquiring the units. Only 12 of the 53 starts completed under paced buying.
+Its VaR of \(9.22\) bp is the weighted tail threshold and its CVaR of \(11.15\) bp
+is the average of the worst 5\% by weight. A favorable mean can coexist with a costly tail.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Policy & 5 min & 10 min & 15 min & 30 min\\\midrule
+\input{cvar_rows.tex}
+\end{tabular}
+\captionof{table}{95\% CVaR in arrival bp, on 39 common starts across six equally weighted
+dates. Value residual at the same 30-minute midpoint across cutoffs. Keep the fills
+and original cutoff for each policy.}
+\end{center}
+
+\textbf{Fastest feasible.} Front-loading reduces unfilled exposure, with more potential to
+cross the spread or reach deeper asks. The 30-minute mean squared wait exposure is 98 seconds
+across all 53 starts. This policy has the lowest observed CVaR at all four cutoffs.
+
+\textbf{Time-paced buying.} The nominal rates are 40, 20, 13.33 and 6.67 units per minute.
+Fills depend on available quotes. Longer schedules leave more price exposure and can end
+incomplete when eligible books are scarce. The corresponding 30-minute wait exposure is
+1,178 seconds. Observed CVaR rises from 7.72 to 11.15 bp with a common mark.
+
+\textbf{Persistence and learned pacing.} Persistence's forecast becomes stale when the book
+changes. Learned schedules face forecast error, fallback and missed fill opportunities.
+Monotone levels plus changes leaves 673 seconds of squared wait exposure and finishes 41 of 53.
+Its 10.30 bp tail is close to persistence's 10.25 bp. Power levels raise the 30-minute CVaR
+relative to power base, so adding slope can move risk either way.
+
+\textbf{Inference.} The common mark removes a valuation-timestamp difference while leaving
+different execution lengths and exposures. The 30-minute tails draw on two or three dates.
+Treat the differences as observed scenario rankings. A follow-up could test paired CVaR
+differences by resampling whole dates after collecting more independent sessions and freezing
+the policy choices. The next page reports the available paired mean tests.
+

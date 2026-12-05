@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+# Local evidence, generated replay, credentials and model files
+/private_data/
+/local_data/
+/outputs/
+/build/
+.env
+.env.*
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.joblib
+*.pkl
+*.csv.gz
+*.jsonl
+*.jsonl.gz
+# LaTeX products
+*.aux
+*.atfi
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+/papers/latex/AMS_520_518_SPY_BATS_Joint_Report_v9.pdf
