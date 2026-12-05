@@ -7,3 +7,5 @@ From this directory, run the following command twice. The checked build uses TeX
 The report compiles offline with the supplied figures and table includes. [Final PDF](../joint-research-report.pdf)
 
 The talk guide, matched exhibits, and date-omission figure can be regenerated from the saved inputs. The matched-exhibit script accepts optional --cohort and --cases paths to recompute the leave-one-date-out statistic from authorized private cases. Omit both to use the supplied date-omission table. The Q200 risk, pacing path and paired-risk figure scripts need separate archived inference or fill inputs. Pass --source to the Q200 risk builder and the requested input filename to the other scripts. See [original replay and input notes](../../README-original.md).
+
+From the repository root, run `python src/ams520_visuals.py` to regenerate the four visual-guide figures under `papers/latex/figures/`. The script uses the published aggregate tables and an illustrative ask ladder. It does not refit the models or rerun the replay.

@@ -1,0 +1,87 @@
+\newpage
+\phantomsection\label{sec:visual-sweep}
+\pdfbookmark[1]{Visual guide. Quoted sweep and held-out errors}{visual-sweep}
+\heading{VISUAL GUIDE \quad AMS 520}{From the ask ladder to a cost estimate}
+
+The quoted sweep starts at the cheapest displayed ask and buys up the ladder until
+it reaches the requested quantity. The marginal chart shows what the next unit
+costs. The average chart shows what all units bought so far cost, measured against
+the midpoint of that snapshot. \hyperlink{page.2}{Cost definition and model equations, p.~2}
+
+\figureblock{.94}{visual_sweep}{Illustrative book with 50 units each at 1, 2
+and 3 bp above the midpoint. Buying the cheapest 100 units costs
+\((50\cdot1+50\cdot2)/100=1.50\) bp. The monotone example matches this average.
+State power smooths the curve and gives 1.67 bp. Both match 2 bp at full depth.}
+
+\subhead{Adding slopes improves the held-out fit on each date}
+
+\figureblock{.94}{visual_rmse_by_date}{Each connector compares one model
+family on identical books and sizes on one held-out date. Adding slopes
+moves the marker left on all five dates in both families. Pooled RMSE
+falls 8.30\% and 13.98\%, respectively, giving each date's mean squared error
+equal weight.}
+
+The replay forecasts walking cost above the best ask in a later book.
+\hyperlink{page.3}{Held-out split and results, p.~3}
+\quad\hyperlink{page.4}{Replay forecast target, p.~4}
+
+\newpage
+\phantomsection\label{sec:visual-tradeoff}
+\pdfbookmark[1]{Visual guide. Matched completion and CVaR}{visual-tradeoff}
+\heading{VISUAL GUIDE \quad AMS 518}{Compare completion and tail cost together}
+
+Each panel fixes the dollar target at \$750K and compares all eight policies
+using the same 35 starts and the verified midpoint at each deadline. Completion
+counts full purchases. Marked 95\% CVaR averages the worst 5\% of weighted
+shortfalls, including the value of any unbought shares. Each date receives equal weight. A point farther right
+completes more purchases. A point lower on the chart has lower tail cost.
+
+\figureblock{1}{visual_pacing_tradeoff}{Each point is a policy at one deadline.
+At 5, 10 and 30 minutes, fastest feasible leads this \$750K sample on both
+completion and tail cost. At 15 minutes, monotone with slopes completes
+23 purchases at 6.851 bp of CVaR. Fastest feasible completes 33 at 7.055 bp.}
+
+\subhead{Read the 15-minute result as a trade-off}
+
+The monotone slope model's 15-minute CVaR advantage over fastest reverses
+when either October 16 or October 20 is
+left out. The monotone base CVaR is 6.854 bp, close to the slope model's 6.851 bp.
+The size and sensitivity of that gap limit what this sample tells us about the benefit of adding slope.
+
+\noindent\hyperlink{page.12}{Across target sizes, pp.~12--13}
+\quad\hyperref[sec:date-omission]{Leave-one-date-out check, p.~28}
+
+\newpage
+\phantomsection\label{sec:visual-pressure}
+\pdfbookmark[1]{Visual guide. Assumed pressure thresholds}{visual-pressure}
+\heading{VISUAL GUIDE \quad AMS 518}{When would assumed pressure change the ranking?}
+
+The replay observes the displayed order book. It cannot observe the price path
+our hypothetical order would have induced. In the stress test, we impose a
+pressure shock that scales with each earlier child's share of displayed depth
+and decays by an assumed half-life. We apply it to the original simulated fills
+and keep sizes, times and residual marks fixed. The comparison covers settings
+within the original cash budgets.
+\hyperlink{page.14}{Price-pressure equation and break-even curves, p.~14}
+
+\figureblock{1}{visual_pressure_thresholds}{First pressure crossover in marked
+95\% CVaR against fastest feasible, for the \$1M target, a 30-minute deadline and
+the original 39 marked starts on six dates. A cell gives the assumed shock in
+bp per 1\% of displayed depth purchased. Panels compare time-paced buying and
+state power with slopes and slope changes. Columns change the assumed half-life
+and rows change how many ask levels define displayed depth.}
+
+\subhead{Read one cell and one sensitivity}
+
+On the 30-second, top-three-depth setting, time pacing crosses over at 0.119 bp
+per 1\% of depth and state power with slope changes at 0.106 bp per 1\%. At
+a five-second half-life, the time-paced crossover rises to 0.479 bp per 1\%
+of top-three depth because previous fills lose their assumed pressure faster.
+Comparing top three with top ten also changes the depth used to scale the shock.
+Compare cells within their stated units.
+
+\band{\textbf{Interpretation.} Each threshold answers what the assumed
+pressure would need to be for the original simulated paths to trade places
+on CVaR. Estimating actual buy-induced price changes would require evidence
+that distinguishes aggressive executions from quote changes.
+\hyperlink{page.15}{Quote-removal evidence and data limits, p.~15}}
