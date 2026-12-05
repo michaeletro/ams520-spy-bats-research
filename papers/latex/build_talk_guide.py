@@ -39,13 +39,13 @@ short_cues = (
     "Start from the arrival midpoint. Point to the timing, spread, walking and residual-mark terms. A verified mark values remaining units without creating fills.",
     "VaR gives the 95th-percentile loss. CVaR averages the weighted worst five percent. Each date gets equal total weight. Walk through the cutoff example if needed.",
     "Fastest finished 51 of 53 and had 3.58 bp of CVaR. Time-paced finished 12 and had 11.15 bp. Compare its favorable mean to its completion count and tail.",
-    "Keep each original fill cutoff. Use the same verified 30-minute midpoint to value leftover units. Time-paced CVaR rises from 7.72 to 11.15 bp.",
-    "Point to the 14 completed purchases and three dates. Learned fills stayed at the best ask. Paired mean differences mainly reflect timing, with Holm-adjusted p-values of one.",
+    "On 39 marked starts, timing is 3.41 of 3.58 bp for fastest and 10.13 of 10.30 bp for monotone with changes. Learned fills stayed at the best ask.",
+    "The 60-second penalty rerun raises monotone completions from 358 to 413. The separate 30-minute fee overlay keeps fills fixed.",
     "Read completion above and tail cost below on the same 35 starts. Fastest led completion at all 12 combinations and CVaR at 11.",
     "At $750K/15 min, monotone with slopes had 6.851 versus 7.055 bp of CVaR and 23 versus 33 finishes. Show the ranking reversals after omitting Oct 16 or Oct 20.",
     "Only two starts had enough displayed depth at $5M. Neither finished or had a verified deadline midpoint. Explain why there are no marked losses for CVaR.",
     "The stress curves cross zero at 0.106 and 0.119 bp per 1 percent of top-three ask depth. The chart reprices fixed fills with assumed pressure and a 30-second half-life.",
-    "Close with improved same-book cost estimates and limited replay cost evidence. Signed venue executions would be needed to estimate live buying pressure.",
+    "Restate the gap between cost fit and execution. Propose managing expected loss and CVaR with a minimum completion probability.",
 )
 pages = [
     (manifest[:12], "Cost estimates and buying decisions", "26", "27",

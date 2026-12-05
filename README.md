@@ -10,9 +10,10 @@ The study asks whether bid and ask slopes improve estimates of displayed purchas
 
 - [Interactive notebook](notebooks/AMS520_SPY_BATS.ipynb) and [instructions to reproduce its results](SUBMISSION_REPRODUCTION.md).
 - [Final joint research paper](papers/joint-research-report.pdf), [literature-focused October proposal](papers/literature-focused-proposal.pdf), and [original proposal](papers/original-lob-proposal.pdf).
-- [15-minute presentation](presentation/joint-presentation.pptx) and [Word speaking script](presentation/speaking-script.docx).
+- [15-minute presentation](presentation/joint-presentation.pptx) with speaker notes. The [talk guide](papers/joint-research-report.pdf#page=26) follows the same slide order and timing.
 - [Final paper LaTeX source and build instructions](papers/latex/README.md).
 - [Model fitting and original research replay](README-original.md).
+- [Earlier Word speaking script](presentation/speaking-script.docx).
 
 ## Reproduce the results
 

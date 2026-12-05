@@ -131,17 +131,17 @@
     "slide": 17,
     "start": "10:39",
     "end": "11:12",
-    "pdf": "pp. 9–10, Fig. 5",
-    "title": "Hold the residual mark fixed",
-    "cue": "For this chart I keep each original fill cutoff and value its leftover units at the same verified 30-minute midpoint. Time-paced CVaR still climbs from 7.72 to 11.15 basis points as the allowed purchase time lengthens. Fastest feasible has the lowest observed CVaR at all four cutoffs."
+    "pdf": "p. 10; p. 34",
+    "title": "Timing dominated the worst execution outcomes",
+    "cue": "The learned policies made 9,530 positive fills on the 39 marked starts, all at the best ask. Fastest feasible sometimes walked the book, but timing still drove the high-cost tail. Timing contributed 3.41 of 3.58 basis points for fastest and 10.13 of 10.30 for the monotone model with slope changes. Time pacing also carried an unfinished-position mark."
   },
   {
     "slide": 18,
     "start": "11:12",
     "end": "11:56",
-    "pdf": "p. 11; p. 22, paired test",
-    "title": "Match completed purchases",
-    "cue": "On the 14 purchases completed by all six learned policies and fastest feasible at every deadline, the learned fills stayed at the best ask, so walking cost contributed zero to these differences. The monotone levels result at 30 minutes came almost entirely from timing. With three dates and all 24 Holm-adjusted p-values equal to one, the paired mean-cost evidence is inconclusive."
+    "pdf": "p. 35",
+    "title": "Urgency and fees change the trade-off",
+    "cue": "The urgency test reruns a separate sixty-second replay. With zero fees, penalizing unbought inventory raised monotone completions from 358 to 413 out of 682. Fastest still completed 514 and had lower CVaR. The thirty-minute fee test keeps each original fill fixed. At 0.35 per filled child, time-paced CVaR rose from 11.15 to 34.79 basis points. These tests show why we report completion and tail risk together."
   },
   {
     "slide": 19,
@@ -179,8 +179,8 @@
     "slide": 23,
     "start": "14:27",
     "end": "15:00",
-    "pdf": "pp. 1, 3, 11, 13–15; index pp. 19–25",
+    "pdf": "p. 36; pp. 11, 13–15",
     "title": "Close with the two findings",
-    "cue": "Slope improved the estimate of displayed cost, and forecasts changed when some orders traded in the replay. Fastest feasible finished the most purchases in every matched size-deadline comparison and usually had lower tail cost. The $750,000 exception was sensitive to the dates included. A live estimate of how aggressively buying moves prices needs matched venue executions."
+    "cue": "Slopes improved displayed cost estimates. Fastest feasible usually finished more buys and had lower tail costs. The $750,000 exception came with fewer finishes and depended on the dates. Next, I would test a controller that weighs tail cost and requires a minimum completion probability. Calibrating price pressure still requires matched venue executions."
   }
 ]

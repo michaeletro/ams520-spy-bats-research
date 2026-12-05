@@ -87,16 +87,20 @@ completions. Omitting either of two dates reverses the ranking.
 \hyperlink{page.12}{Matched results, pp.~12--13} \quad
 \hyperref[sec:date-omission]{Date sensitivity, p.~28}
 
-\band{\textbf{Takeaway.} In this sample, slope improved cost estimates and yielded no
-reliable pacing advantage. The replay prices fills against displayed quotes
-and holds the subsequent book path fixed. Two \$5M starts lacked verified
-deadline marks, so CVaR is unavailable.}
+\band{\textbf{Why the fit gains did not carry over.} At 200 units and 30 minutes,
+all learned fills in the 39-start marked sample stayed at the best ask.
+Midpoint timing drove most tail cost. Fastest led in the separate 60-second
+penalty reruns and kept the lowest CVaR in the 30-minute fixed-fill fee overlay.
+All checks use historical quote paths.
+\hyperref[sec:execution-robustness]{Diagnostics and robustness, pp.~34--35}}
 
 \noindent\hyperref[sec:talk-guide]{15-minute speaking guide (pp.~26--27)}\quad
 \hyperref[sec:model-index]{Model index (p.~\pageref*{sec:model-index})}\quad
 \hyperref[sec:notation-book]{Notation (pp.~\pageref*{sec:notation-book}--\pageref*{sec:notation-risk})}
 
-\noindent\hyperref[sec:visual-sweep]{Visual guide (pp.~\pageref*{sec:visual-sweep}--\pageref*{sec:visual-pressure})}
+\noindent\hyperref[sec:visual-sweep]{Visual guide (pp.~\pageref*{sec:visual-sweep}--\pageref*{sec:visual-pressure})}\quad
+\hyperlink{page.36}{Proposed controller (p.~36)}\quad
+\hyperlink{page.13}{Why \$5M CVaR is unavailable (p.~13)}
 
 \newpage
 \pdfbookmark[1]{AMS 520. Cost models and decisions}{models}
@@ -221,11 +225,11 @@ remain 5, 10, 15 and 30 minutes. The source bundle reports all nine policies at 
 
 At 30 minutes, the best learned tail estimate is 10.30 bp for monotone levels plus changes.
 Its tail draws on four cases across three dates. Persistence scores 10.25 bp.
-The time-paced policy's mean of \(-6.25\) bp includes \(-4.17\) bp from the
-unfinished-target mark. Its normalized squared wait exposure averages 1,178 seconds across
-all 53 starts, compared with 673 for monotone levels plus changes and 98 for fastest
-feasible. Under strict stop, the respective completion counts are 3, 4 and 50. Longer
-schedules depend on when eligible books return after breaks.
+Time pacing's mean of \(-6.25\) bp includes a \(-4.17\) bp unfinished-target mark.
+\hyperlink{page.10}{The next page} shows which cost components drove the tail.
+Mean squared wait exposure across all 53 starts is 1,178 seconds for time pacing,
+673 for monotone levels plus changes and 98 for fastest feasible. Under strict stop,
+the respective completion counts are 3, 4 and 50.
 
 \newpage
 \input{tail_detail.tex}
@@ -273,7 +277,9 @@ changes. Missed eligible fills can leave more inventory exposed until cutoff.
 \textbf{Market response.} Simulated fills consume depth in the replay ledger.
 Subsequent historical quotes are fixed. Faster live buying could add price
 pressure. Its magnitude and effect on the ranking remain unidentified.
-\hyperref[sec:execution-robustness]{Robustness and objective sensitivities}.
+See the \hyperref[sec:execution-robustness]{cost diagnostics, p.~34},
+\hyperref[sec:execution-sensitivities]{penalty and fee tests, p.~35}, and
+\hyperlink{page.36}{proposed risk-aware controller, p.~36}.
 
 \newpage
 \input{matched_main.tex}
