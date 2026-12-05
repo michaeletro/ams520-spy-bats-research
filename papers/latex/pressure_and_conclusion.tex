@@ -55,10 +55,11 @@ the power model with slopes and changes still cost about \(0.480\) bp more than 
 feasible after the proxy overlay, compared with \(0.485\) bp before it (21 completions).}
 \end{center}
 
-\subhead{Better depth estimates changed the purchase path}
-Slope improved estimates of the observed sweep. In replay it changed which
-children were bought and when, with small changes in the cost of walking the
-book. Fastest feasible completed more of the matched purchases. The \$750K
-exception shows why a lower marked CVaR needs to be read with completion and
-sample support. Assumed pressure can reverse a pacing ranking in the stress
-test. The archive leaves the live buy response and its decay unresolved.
+\subhead{Better forecasts need a decision-level test}
+We fit for forecast accuracy and evaluate the decisions separately. This is the
+distinction behind \href{https://doi.org/10.1287/mnsc.2020.3922}{Elmachtoub and
+Grigas (2022)}, who train on downstream decision loss. Here the replay ranks
+policies with observed displayed quotes and simulated fills. The \$750K result
+has limited date support. The pressure scenarios can reverse a ranking under the
+specified shock and half-life. Live impact, recovery and the ranking without
+the fixed historical book path remain open questions.

@@ -106,10 +106,10 @@ completion quota \(Q(e+H)/T\) and round up the shortfall in 5-unit steps, capped
 The optimizer allocates these \(B\) units over \(H\) slots. If \(x_h\) is the fraction of
 the target already bought at slot \(h\), the modeled incremental cost of \(q_h\) units is
 \(q_h L_t+Q[\widehat E_{t,h}(x_h+q_h/Q)-\widehat E_{t,h}(x_h)]\).
-A finite-grid dynamic program finds the feasible plan with minimum modeled cost and
-requests only its first child. The engine checks cash and available liquidity at the next
-qualified one-second observation, then updates inventory and replans. Breaks cancel pending
-orders and contribute no fills.
+The receding-horizon controller solves a finite-grid dynamic program with point
+forecasts, then requests only the first child. The engine rechecks cash and liquidity
+at the next book, one second later, if it qualifies. It updates inventory and replans. Breaks
+cancel pending orders and contribute no fills.
 
 \subhead{Compare learned schedules with simple rules}
 Fastest feasible requests the safe cap. The time-paced rule requests the lesser of that cap

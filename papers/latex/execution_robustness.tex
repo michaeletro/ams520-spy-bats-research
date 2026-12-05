@@ -1,0 +1,134 @@
+\newpage
+\phantomsection\label{sec:execution-robustness}
+\pdfbookmark[1]{Execution diagnostics and robustness}{execution-robustness}
+\heading{EXTENSION \quad AMS 520 / AMS 518}{Where the forecast gains went}
+
+The predictors are trained to score well on a cost curve. The controller chooses
+feasible orders using its forecast and current constraints. A more accurate curve
+can leave every feasible choice at the best ask or move a buy to a later second
+without reducing its spread or walking charge.
+\hyperlink{page.4}{Planning rule, pp.~4--5}
+
+\figureblock{.98}{execution_cost_diagnostics}{At 30 minutes and 200 units,
+panel A compares variants with their own family base on the same 14 completed
+purchases across three dates. The 24 paired contrasts across all deadlines have
+Holm-adjusted \(p=1\). Panel B uses the separate 39-start marked sample across
+six dates. Its bars decompose the mean. The rightmost column reports CVaR.}
+
+\subhead{Timing also dominates in the observed tail}
+
+Across all six learned policies combined, the 39 marked starts generated
+9,530 positive simulated fills at the best ask, with zero walking charges.
+Fastest feasible had a positive walking charge in 22 of its 312 positive fills,
+including 10 that used more than one ask price. These results reflect the
+action sizes and fill checks used here. Isolating any single cap would require an ablation.
+
+For each policy, select the weighted worst 5\% by \emph{total} loss and average
+the components with those same weights. Allocate fractional cutoff mass
+proportionally across tied cases. These contributions sum to the policy's
+CVaR and can refer to different tail cases across policies.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Timing & Spread & Unfinished & CVaR & Tail starts \\
+\midrule
+Fastest feasible & 3.412 & 0.168 & 0.000 & 3.580 & 4\\
+Monotone, levels + changes & 10.132 & 0.164 & 0.000 & 10.296 & 4\\
+Time-paced & 9.548 & 0.136 & 1.463 & 11.147 & 3\\
+\bottomrule
+\end{tabular}\\[.3em]
+\footnotesize Components and totals in arrival bp. Walking, adverse charge and fees are zero in these tails.
+\end{center}
+
+\newpage
+\phantomsection\label{sec:execution-sensitivities}
+\pdfbookmark[1]{Inventory penalty and fee checks}{execution-sensitivities}
+\heading{EXTENSION \quad AMS 518}{Do risk penalties or fees change the comparison?}
+
+\textbf{Earlier 60-second replay.} The archived 200-unit experiment reran decisions
+on the same 682 starts per eligibility track, with 590 common verified marks across
+eight dates. In the one-second planning grid, a normalized inventory penalty adds
+\(\rho[(r-a)/Q]^2\) to the per-slot cost expressed per target unit. Here \(r-a\) is
+the remaining quantity just after the candidate child. The grid used
+\(\rho\in\{0,0.1,1\}\) bp per slot and flat fees of 0 or 0.01 research-cash units.
+The replay preserved the forecasting and original fill-qualification rules.
+
+\figureblock{1}{execution_sensitivities}{Left and center show three example
+policies on the zero-fee discrete-snapshot track. Right shows those policies on
+the distinct 30-minute fee overlay. Both tail comparisons weight dates equally.
+Axes have different ranges and the samples and deadlines differ.}
+
+With zero fee on the discrete track, monotone with slope changes completes
+358, 408 and 413 purchases as \(\rho\) increases. Its CVaR moves from 5.329 to
+5.290 bp. Fastest feasible completes 514 with 5.224 bp of CVaR in these three
+settings and leads on both outcomes in all 12 track/penalty/fee configurations.
+The shorter replay shows that the penalty can change behavior. Its value at the
+minute deadlines requires a new replay.
+
+\textbf{30-minute fee overlay.} The original 53-start paths are kept fixed. For
+start \(i\), a flat fee \(f\) on each of \(N_i\) positive filled children adds
+\(\kappa fN_i/(Qm_{0,i})\) bp. The check reconciles child quantities and cash
+to the archived results and checks the original budget after the surcharge.
+The 39-mark CVaR uses the same equal-date weighting as the primary replay.
+Every path remains within budget at all five tested fees from 0 to 1.
+Fastest stays lowest in CVaR. A charge of 0.35 raises CVaR from 3.580 to
+3.762 bp for fastest, 10.296 to 11.284 bp for monotone with slope changes
+and 11.147 to 34.786 bp for time pacing. These flat charges illustrate
+sensitivity to child count. Broker fees and policy responses to fees
+need separate modeling.
+
+\newpage
+\pdfbookmark[1]{Proposed risk-aware controller}{risk-aware-proposal}
+\heading{RESEARCH EXTENSION}{A controller that targets execution outcomes}
+
+The completed study trains the two cost models on prediction loss and
+evaluates decisions in replay. Decision-focused learning would evaluate training
+choices by the objective they induce in the controller, as in
+\href{https://doi.org/10.1287/mnsc.2020.3922}{Elmachtoub and Grigas (2022)}.
+The 60-second penalty comparison tests one change to urgency.
+The stochastic controller below is a proposal for a future study.
+
+\subhead{Represent liquidity, pressure and remaining inventory}
+
+Let \(r_h\) be residual units, \(a_h\) the executed child size,
+\(p_h\) inherited price pressure in bp, \(D_h\) qualified displayed ask depth
+and \(\Delta_h\) elapsed seconds. A candidate pressure state is
+\[
+ r_{h+1}=r_h-a_h,\qquad
+ p_{h+1}=2^{-\Delta_h/\tau}\left(p_h+\lambda\,100a_h/D_h\right).
+\]
+Apply the shock term only when an eligible child executes. Across a data
+break, decay pressure over elapsed time and require a qualified book before
+any new fill. Inherit the price-response charge from \(p_h\) at the time of
+each fill. Model changes in displayed liquidity and midpoint innovations
+using information available at the decision. Keep scenario-dependent fill
+eligibility and explicit cash and capacity constraints.
+
+\subhead{Choose a policy with a completion requirement}
+
+For a policy \(\pi\), let \(L_T^\pi\) be marked shortfall including fees
+and the modeled price-response charge. Let \(r_T^\pi\) be unfinished
+units. One candidate objective at a planning origin is
+\[
+ \min_{\pi}\ \mathbb E[L_T^\pi]+\eta\,\operatorname{CVaR}_{.95}(L_T^\pi)
+ \quad\text{subject to}\quad
+ \Pr(r_T^\pi=0)\ge 1-\varepsilon ,
+\]
+over policies satisfying the original cash and fill checks. Here
+\(\eta\ge 0\) weights tail cost and \(\varepsilon\) sets the allowed
+probability of an incomplete purchase. If the constraint is infeasible,
+report that failure with its support. Replan after an eligible observation
+using only currently available information. This repeated reoptimization
+defines a policy whose performance is evaluated over whole held-out paths.
+
+\subhead{Validate one change at a time}
+
+Keep fastest feasible, time-paced and current-book controls. Use chronological
+training and validation to select \(\eta\) and test each policy on matching
+starts with the same deadlines and quality checks. Report completion and
+shortfall jointly on held-out dates, including tail support. Validate signed
+execution matches before estimating \(\lambda\) or \(\tau\). Use fee and
+recovery scenarios until those estimates are available. Additional dates and
+venues would broaden the evidence on tail outcomes.

@@ -104,6 +104,24 @@
       "archive_sha256": "539b621c37b186b2f39371afd76be11882202c71b0036d0acd95ffb1dd624b1d",
       "archive_member": "replay/empirical_replay_pairs.csv",
       "scope": "summary rows selected for the report exhibit"
+    },
+    "inventory_fee_replay_60s.csv": {
+      "rows": 108,
+      "sha256": "38bbd42d85c2029fd56f948e0875cf0659ad01fcead6e43f4d2b41a025e58d5d",
+      "source": "Archived Q200 60-second inference and saved CVaR, recalculated from sealed outcomes",
+      "scope": "Policy by eligibility track, normalized per-slot inventory penalty and flat fee; 682 starts and 590 common marks per track."
+    },
+    "fixed_fill_fee_sensitivity_30m.csv": {
+      "rows": 45,
+      "sha256": "e7e4d7350c7b01d0092102657daf94c48c5121c385e2ce5be6e83f448b402fd6",
+      "source": "Archived Q200 30-minute guarded discrete replay and common all-deadlines marks",
+      "scope": "Policy by assumed flat fee per filled child; 53 original starts, 39 marked, no changes to action or fill paths."
+    },
+    "execution_tail_attribution_30m.csv": {
+      "rows": 9,
+      "sha256": "f594e0f094658eff101210ee2f55efe370deeb1800c7f814911f901995f35a59",
+      "source": "Archived Q200 30-minute guarded discrete replay with common all-deadlines marks",
+      "scope": "Policy-level means, fill counts and signed component attribution using the total-loss 95% tail weights; 39 marked starts across six dates."
     }
   },
   "quote_proxy_support": {

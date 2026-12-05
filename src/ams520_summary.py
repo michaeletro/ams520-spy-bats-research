@@ -44,6 +44,9 @@ DATASETS = {
     'pressure_crossings': 'assumed_pressure_crossings.csv',
     'quote': 'quote_proxy_response.csv',
     'quote_pacing': 'quote_proxy_pacing_example.csv',
+    'inventory_replay': 'inventory_fee_replay_60s.csv',
+    'fee_stress': 'fixed_fill_fee_sensitivity_30m.csv',
+    'tail_attribution': 'execution_tail_attribution_30m.csv',
 }
 
 

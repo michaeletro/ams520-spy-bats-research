@@ -28,11 +28,12 @@ losses. In the replay, a verified mark values any unfinished quantity,
 while the completion count measures how many targets were bought in full.
 
 \subhead{The residual path sets exposure to midpoint moves}
-Under the drift-free, constant-volatility model with a deterministic schedule
-and valuation at \(T\), the timing variance is \(\sigma^2 A_2\). Linear buying
-leaves \(R_t/Q=1-t/T\) and \(A_2=T/3\). An idealized purchase completed immediately
-leaves \(A_2=0\). For a 30-minute deadline, the linear path has \(600\) seconds
-of squared exposure. The replay measures exposure on each realized simulated path.
+Let \(Z_t=\kappa(m_t-m_0)/m_0\). The fill-time midpoint terms plus the
+midpoint value of the residual at \(T\) can be written as
+\(\int_0^T (R_{t-}/Q)\,dZ_t\). For a deterministic schedule and
+\(dZ_t=\sigma\,dW_t\), its variance is \(\sigma^2 A_2\) by It\^o isometry.
+Linear buying leaves \(R_t/Q=1-t/T\) and \(A_2=T/3\), or \(600\) seconds over
+30 minutes. The replay measures exposure on each simulated path.
 
 \subhead{Test paired mean costs by flipping whole dates}
 For a policy and its reference, let \(L_i^{\rm arm}-L_i^{\rm ref}\) be the

@@ -88,8 +88,9 @@ completions. Omitting either of two dates reverses the ranking.
 \hyperref[sec:date-omission]{Date sensitivity, p.~28}
 
 \band{\textbf{Takeaway.} In this sample, slope improved cost estimates and yielded no
-reliable pacing advantage. The historical quotes cannot isolate our own
-buying pressure. Two \$5M starts lacked verified deadline marks, so CVaR is unavailable.}
+reliable pacing advantage. The replay prices fills against displayed quotes
+and holds the subsequent book path fixed. Two \$5M starts lacked verified
+deadline marks, so CVaR is unavailable.}
 
 \noindent\hyperref[sec:talk-guide]{15-minute speaking guide (pp.~26--27)}\quad
 \hyperref[sec:model-index]{Model index (p.~\pageref*{sec:model-index})}\quad
@@ -139,12 +140,13 @@ policy had no purchase due at its next quota. Model use and filling are separate
 \newpage
 \pdfbookmark[1]{AMS 518. Cost, waiting and tail measures}{risk}
 \heading{AMS 518 \quad RISK MODEL}{What makes a paced purchase expensive?}
-The simulation allocates \(1.01\,Qm_0\) in research cash. It uses \(Q=200\), deadlines of 5, 10,
-15 and 30 minutes, a child cap of 25 units or 5\% of displayed ask depth if lower, plus the
-available-liquidity and cash constraints. Fees and the planner's inventory-risk penalty are zero.
-A simulated fill needs a qualified next one-second book in the same capture, generation and
-episode. Guarded continuation carries cash and residual across qualified recording breaks
-within the same run and clock epoch. Strict stop ends at a capture boundary.
+The main \(Q=200\) replay allocates \(1.01\,Qm_0\) in research cash, with deadlines of
+5, 10, 15 and 30 minutes. It caps each child at the lesser of 25 reported units and
+5\% of displayed ask depth, subject to the outstanding target, available depth and
+cash. Fees and the planner's inventory-risk penalty are zero. Fills require the next
+qualified one-second book in the same capture, generation and episode. Guarded continuation
+carries cash and inventory across qualified breaks within the same run and clock epoch.
+Strict stop ends at a capture boundary.
 
 \subhead{Implementation shortfall in basis points}
 For each simulated fill \(j\), let \(q_j\) be its size, \(p_j\) its average fill price, \(m_j\)
@@ -166,13 +168,13 @@ values the remainder at a verified midpoint. Fill cutoffs stay fixed. Marks use 
 deadline \(M=T\), with \(M=30\) minutes as a common-mark sensitivity.
 
 \subhead{Waiting ties the schedule to price risk}
-Let \(A_2=\int_0^T(R_t/Q)^2\,dt\). Under a drift-free arithmetic Brownian price in
-arrival basis points with constant volatility \(\sigma\) in bp per square-root second and
-a deterministic schedule, the timing-risk variance is \(\sigma^2 A_2\) for a purchase fully
-valued at \(T\). For ideal even buying, \(A_2=T/3\).
-This is the volatility-exposure mechanism in the execution framework of
-Almgren and Chriss~\cite{almgren}. For the data-dependent replay, we measure exposure on
-actual simulated paths and compute risk from observed scenario losses.
+Measure midpoint moves from arrival in bp: \(Z_t=\kappa(m_t-m_0)/m_0\). Under
+\(dZ_t=\sigma\,dW_t\) and a deterministic schedule, the timing and residual midpoint
+terms together have variance \(\sigma^2 A_2\) when \(M=T\), where
+\(A_2=\int_0^T(R_t/Q)^2\,dt\). With \(\sigma\) in bp per square-root second,
+the variance is in \(\mathrm{bp}^2\). Ideal even buying gives \(A_2=T/3\).
+Following Almgren and Chriss~\cite{almgren}, we use \(A_2\) to describe exposure
+on simulated paths and measure empirical tail risk from the marked losses.
 
 \subhead{VaR and CVaR answer different risk questions}
 A date with \(n_d\) scenarios gets weight \(1/D\); a case that day gets \(w_i=1/(D n_d)\).
@@ -182,7 +184,7 @@ weighted cost, including fractional weight at the cutoff~\cite{cvar}.
  \widehat{\mathrm{CVaR}}_{.95}=\min_z\left[z+\frac{1}{.05}\sum_i w_i(L_i-z)_+\right].
  \label{risk:cvar}
 \end{equation}
-We evaluate VaR and CVaR after replay. These are outcome metrics.
+VaR and CVaR score the replay after the controller has made its decisions.
 \hyperref[sec:risk-derivation]{See the weighted cutoff and a worked example}.
 
 \newpage
@@ -241,9 +243,8 @@ At 30 minutes, adding slope levels to the power family increases date-balanced m
 shortfall by \(0.0623\) bp. Adding levels to the monotone family reduces it by \(0.1112\) bp,
 of which \(0.1128\) bp is more favorable timing, offset by \(0.0016\) bp of spread.
 Adding both levels and changes gives \(+0.0344\) bp for power and \(-0.0503\) bp for monotone.
-All matched learned fills in this comparison stay at the best ask, so their walking difference
-is zero. Better fits to deep-book cost had little opportunity to improve actual walking cost
-in these capped replays.
+Every learned fill in this matched sample stays at the best ask, so the
+walking-cost differences are zero.
 
 To test the paired mean difference, the archived inference flips the signs of date-level
 contrasts under independent, sign-symmetric date effects. Three dates give a minimum
@@ -254,17 +255,25 @@ two-sided \(p=2/2^3=.25\). Across the 24 feature contrasts, all Holm-adjusted \(
 Using slope to pace the later purchase changes when inventory is acquired. This replay
 shows no reliable reduction in acquisition cost or tail risk relative to strong benchmarks.}
 
-\subhead{What is measured}
-Counts describe the complete set of starts; cost and statistical comparisons have their own
-matching conditions. Only two or three dates contribute to each illustrated 30-minute tail.
-The replay uses one venue's displayed quotes under historical market conditions. Hidden liquidity,
-queue position, own-order market response and multi-asset allocation lie outside this experiment.
-Extending to a portfolio of several assets would require synchronized depth and a joint risk model.
+\subhead{Why better estimates did not reliably improve pacing}
 
-\subhead{Why test larger targets?}
-At 200 units, small children often fit at the best ask. The next test keeps
-the same fill rules and asks whether the ranking changes when the target is
-large enough to draw on more displayed depth and require more fill opportunities.
+\textbf{Prediction and decisions.} The same-book fit scores average sweep error
+over many sizes. The replay executes the first child of a short plan and scores
+arrival shortfall, completion and tail loss over the whole purchase.
+
+\textbf{Fill constraints.} The child size cannot exceed 25 units or 5\% of
+displayed depth, with further depth, cash and continuity checks. The best-ask
+fills in the 14 matched purchases leave no realized walking cost for the slope
+features to reduce. Larger targets test the same constraints over more fills.
+
+\textbf{Waiting risk.} At 30 minutes across all 53 starts, the mean integrated squared
+unfilled fraction \(A_2\) is 98 seconds for fastest feasible and 673 for monotone with slope
+changes. Missed eligible fills can leave more inventory exposed until cutoff.
+
+\textbf{Market response.} Simulated fills consume depth in the replay ledger.
+Subsequent historical quotes are fixed. Faster live buying could add price
+pressure. Its magnitude and effect on the ranking remain unidentified.
+\hyperref[sec:execution-robustness]{Robustness and objective sensitivities}.
 
 \newpage
 \input{matched_main.tex}
@@ -278,6 +287,7 @@ large enough to draw on more displayed depth and require more fill opportunities
 \input{date_omission.tex}
 \input{literature_map.tex}
 \input{visual_guide.tex}
+\input{execution_robustness.tex}
 \end{document}
 
 

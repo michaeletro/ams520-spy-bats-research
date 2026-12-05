@@ -14,8 +14,9 @@ of the remaining plan:
 \[
  g_h(r,a)=aL_t+Q\big[\widehat E_{t,h}(x_h+a/Q)-\widehat E_{t,h}(x_h)\big].
 \]
-The same current half-spread \(L_t\) applies in every slot. The objective is
-in bp times reported units.
+The same \(L_t\) applies in every slot. This certainty-equivalent planner treats
+point forecasts as known inputs. The objective is in bp times reported units,
+with zero inventory-risk penalty and fees in the main replay.
 \begin{equation}\label{eq:bellman}
  V_h(r)=\min_{a\in\mathcal{A}(r)}
  \big\{g_h(r,a)+V_{h+1}(r-a)\big\},\qquad

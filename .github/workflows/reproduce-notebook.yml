@@ -32,7 +32,7 @@ jobs:
         run: python -m pip install -r requirements-summary.txt
 
       - name: Test aggregate inputs and results
-        run: python -m unittest discover -s tests -p test_ams520_summary.py -v
+        run: python -m unittest discover -s tests -p 'test_ams520_*.py' -v
 
       - name: Execute submission notebook
         run: |
