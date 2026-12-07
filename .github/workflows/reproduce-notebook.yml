@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   reproduce:
-    name: Test summaries and run notebook
+    name: Test current and archived summaries and Run All
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -1,0 +1,47 @@
+{
+  "scope": "Latest paper analytical aggregates; no raw quote, price path, fill or account records",
+  "tables": {
+    "child_cap": {
+      "file": "child_cap.csv",
+      "rows": 432,
+      "bytes": 150954,
+      "sha256": "c77401893c9a1ce24c332ca4a4009e97e28e4c2ec55b239b02088c7c147c8fab",
+      "source": "Reviewed full paper source / data/child_cap/summary/summary_by_policy.csv"
+    },
+    "regime": {
+      "file": "regime.csv",
+      "rows": 1728,
+      "bytes": 537124,
+      "sha256": "1d2ae26a1d2fba9b083e6d18c3fe0820ff53c1e6fc5775f502c0fee5b85f351a",
+      "source": "Reviewed full paper source / data/child_cap/regimes/summary_by_policy.csv"
+    },
+    "regime_best": {
+      "file": "regime_best.csv",
+      "rows": 36,
+      "bytes": 6168,
+      "sha256": "7691db76a91b87d9be84c8f1ee35ffd7b5966e5e9be9f34f06df2c26e4fb5be2",
+      "source": "Reviewed full paper source / data/child_cap/regimes/best_slope_vs_fastest.csv"
+    },
+    "thresholds": {
+      "file": "thresholds.csv",
+      "rows": 8,
+      "bytes": 1117,
+      "sha256": "583d3f349b734e7f4c80aacda60b6ded246b3124450432585e4f4475148c0f9b",
+      "source": "Reviewed full paper source / data/child_cap/regimes/thresholds_by_date.csv"
+    },
+    "holdout": {
+      "file": "holdout.csv",
+      "rows": 5,
+      "bytes": 2721,
+      "sha256": "3463d9c31e2af4f7e4d9502b0b52c42776c5361065f3614309751defc52beb0a",
+      "source": "Reviewed full paper source / data/holdout/paired_summary.csv"
+    },
+    "example": {
+      "file": "example_components.csv",
+      "rows": 2,
+      "bytes": 286,
+      "sha256": "2504e403f7de5c143f51d595c9a8dcdb71602adf2e87c0af4075053f4cc4aad5",
+      "source": "Normalized two-policy component sums from the documented example; no underlying time series or per-fill tape"
+    }
+  }
+}

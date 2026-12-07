@@ -1,30 +1,30 @@
-# Learning to Pace a SPY Purchase
+# Order Size, Book Slope, and SPY Purchase Pacing
 
 [![Reproduce submission notebook](https://github.com/michaeletro/ams520-spy-bats-research/actions/workflows/reproduce-notebook.yml/badge.svg)](https://github.com/michaeletro/ams520-spy-bats-research/actions/workflows/reproduce-notebook.yml)
 
 Michael Perez · AMS 520 Machine Learning in Quantitative Finance and AMS 518 Advanced Stochastic Models, Risk Assessment, and Portfolio Optimization · Fall 2026
 
-The study asks whether bid and ask slopes improve estimates of displayed purchase cost and whether better estimates improve the pace of a fixed SPY buy. It uses historical SPY/BATS displayed quotes. The execution replay keeps the directional price forecast at zero and measures completion alongside marked cost and 95% CVaR. The price-pressure analysis varies assumed pressure and decay with the simulated fills held fixed.
+Does adding bid and ask slope improve estimates of displayed purchase cost, and do the estimates improve the pace of a fixed SPY buy? We train two cost-curve families on chronological SPY/BATS displayed-book data and compare the resulting schedules on the same starts and fill constraints. Expected midpoint movement is held at zero. Completion, marked shortfall and empirical tail loss are reported separately.
 
-## Start here
+## Final deliverables
 
-- [Interactive notebook](notebooks/AMS520_SPY_BATS.ipynb) and [instructions to reproduce its results](SUBMISSION_REPRODUCTION.md).
-- [Final joint research paper](papers/joint-research-report.pdf), [literature-focused October proposal](papers/literature-focused-proposal.pdf), and [original proposal](papers/original-lob-proposal.pdf).
-- [15-minute presentation](presentation/joint-presentation.pptx) with speaker notes. The [talk guide](papers/joint-research-report.pdf#page=26) follows the same slide order and timing.
-- [Final paper LaTeX source and build instructions](papers/latex/README.md).
-- [Model fitting and original research replay](README-original.md).
-- [Earlier Word speaking script](presentation/speaking-script.docx).
+- [AMS 520 interactive report](notebooks/AMS520_SPY_BATS.ipynb) and [reproduction instructions](SUBMISSION_REPRODUCTION.md)
+- [Joint technical paper](papers/final/joint-technical-paper.pdf), [14-page AMS 518 report](papers/final/AMS518_Project_Report.pdf), [course report LaTeX](papers/final/AMS518_Report_LaTeX.zip) and [calculation tables](papers/final/AMS518_Calculation_Tables.xlsx)
+- [Final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx) and [talk guide](presentation/final/TALK_GUIDE.md)
+- [Submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook), and [later computational drivers](original_experiments/README-later-experiments.md)
 
-## Reproduce the results
+The earlier [joint report](papers/joint-research-report.pdf), [joint presentation](presentation/joint-presentation.pptx), [October literature proposal](papers/literature-focused-proposal.pdf) and [original proposal](papers/original-lob-proposal.pdf) document the project’s development.
 
-The notebook validates and replots published aggregate results, including the matched dollar targets, the $750K date-omission check and the assumed price-pressure break-even. Run it from a fresh clone with the included inputs.
+## Findings
 
-The repository also includes the model, replay and inference code. Refitting and replaying fills from quotes require authorized access to the original venue-derived inputs and frozen study checkpoints. The replay instructions describe those inputs and their relationship to the paper. The notebook runs offline without brokerage credentials.
+- Slope reduces date-balanced held-out same-book cost RMSE by 8.30% for state power and 13.98% for monotone marginal across size fractions. Its value is greater for larger sweeps that walk through more prices.
+- Fastest feasible leads both completion and 95% CVaR in all 12 primary child-cap and deadline cells. A fixed cap frequently keeps even a large parent’s individual buys at the touch.
+- On the November 18 holdout both policies complete 29 of 39. The prespecified steep-book rule improves mean marked shortfall by 0.067 bp on 38 common marks, with equal full-cohort CVaR. On eight activations it improves mean by 0.320 bp while CVaR rises from 0.953 to 5.622 bp. Each activated tail rests on one case.
 
-The October proposal develops a volatility-forecasting design. The final project applies its book-shape question to displayed sweep costs, near-term walking-cost estimates, and execution risk.
+## Reproduction and data access
 
-## Data access
+Use Python 3.12. Install [requirements-summary.txt](requirements-summary.txt) and run the aggregate unit tests and Jupyter notebook in the [reproduction instructions](SUBMISSION_REPRODUCTION.md). The GitHub Actions workflow runs the same report-level checks. The included derived analytical tables are sufficient to check reported comparisons and rebuild the notebook figures offline.
 
-The repository contains authored documents, code, and aggregate analytical tables. Raw quote archives, individual fill tapes, case-level replay data, fitted model files, and brokerage credentials are stored separately. The authored documents include selected illustrations of the observed book. The price-pressure scenarios measure policy sensitivity to assumptions about market response.
+The underlying quotes, fitted model objects, and per-start and per-fill tapes need authorized access. The computational source supports reading the cost target, model fit, simulator and risk code without those files. A historical fill in this study is a simulation against displayed quotes. The study does not estimate the causal effect of its purchases on market prices. The assumed price-pressure crossings depend on the stipulated size and half-life.
 
-The MIT notice applies to the research software. The PDFs, slides and market-derived exhibits are provided as course materials.
+The MIT license applies to the research software. Reports, presentations and derived exhibits are provided as course materials.

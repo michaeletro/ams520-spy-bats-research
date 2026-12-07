@@ -37,3 +37,27 @@ This path uses the 16 whitelisted aggregate tables in [submission_data](submissi
 ## Execution robustness extension
 
 The notebook reproduces two distinct exercises for 200-unit orders. The earlier 60-second study varied the remaining-inventory penalty and fee in the controller and reran decisions. The 30-minute analysis applies a hypothetical charge per positive fill on frozen paths and measures how that changes marked CVaR. It also decomposes each policy's tail loss on its own tail starts. The 60-second grid has 682 starts and 590 common marks per eligibility track. The 30-minute analysis uses 53 starts for replay completion and 39 common marks for risk. The [archived-input instructions](original_experiments/README-sensitivities.md) document how to regenerate the new aggregates with authorized local artifacts.
+
+
+## December 7 final-paper extension
+
+The same notebook now verifies six extra final-paper analytical tables and plots
+child-cap completion/risk, retrospective regime rankings, and the frozen November18
+follow-up. The child-cap chart fixes 39 marks; the fresh-date comparison keeps
+39 starts/38 marks and an eight-start activated diagnostic. These scopes do not
+replace one another. The original case-level CVaR was independently validated;
+the public aggregates alone do not regenerate its individual loss distribution.
+
+Run the unchanged summary dependency installation, unit tests and notebook Run All.
+The existing GitHub Actions workflow executes those exact commands with no secrets.
+Original-driver source and opt-in private input instructions are in
+original_experiments/README-later-experiments.md. The additional synthetic rule
+fixture uses requirements-replay.txt:
+
+    python -B original_experiments/steep-book-holdout-20261205/test_replay_challenger.py
+
+Public data intentionally omit the per-second trace, raw ladders, model pickles,
+callback archives, individual fills and every account credential. Full refits,
+source-clock audit, execution replay and trajectory regeneration require separately
+authorized original data and frozen releases. No venue redistribution rights are
+asserted by the software license.

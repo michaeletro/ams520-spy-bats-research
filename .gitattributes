@@ -3,3 +3,7 @@ submission_data/*.csv -text
 papers/latex/data/*.csv -text
 research/liquidity_aware_hedging/**/*.py -text
 tests/orderbook/*.py -text
+
+# Preserve exact reviewed aggregate and frozen-protocol bytes on Windows.
+submission_data/final_20261207/*.csv -text
+original_experiments/steep-book-holdout-20261205/PROTOCOL.md -text
