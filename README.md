@@ -8,10 +8,19 @@ Does adding bid and ask slope improve estimates of displayed purchase cost, and 
 
 ## Final deliverables
 
-- [AMS 520 interactive report](notebooks/AMS520_SPY_BATS.ipynb) and [reproduction instructions](SUBMISSION_REPRODUCTION.md)
-- [Joint technical paper](papers/final/joint-technical-paper.pdf), [14-page AMS 518 report](papers/final/AMS518_Project_Report.pdf), [course report LaTeX](papers/final/AMS518_Report_LaTeX.zip) and [calculation tables](papers/final/AMS518_Calculation_Tables.xlsx)
-- [Final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx) and [talk guide](presentation/final/TALK_GUIDE.md)
-- [Submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook), and [later computational drivers](original_experiments/README-later-experiments.md)
+### AMS 520
+
+- [Executed Jupyter notebook](notebooks/AMS520_SPY_BATS.ipynb) and [reproduction instructions](SUBMISSION_REPRODUCTION.md)
+- [Final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx)
+
+### AMS 518
+
+- [Project report (PDF)](papers/final/AMS518_Project_Report.pdf)
+- [Final PowerPoint](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx)
+- [Calculation workbook (Excel)](papers/final/AMS518_Calculation_Tables.xlsx)
+- [Research code ZIP](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-final-2026-12-07/AMS518_Research_Code.zip)
+
+The [joint technical paper](papers/final/joint-technical-paper.pdf), [course report LaTeX](papers/final/AMS518_Report_LaTeX.zip), [talk guide](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
 
 The earlier [joint report](papers/joint-research-report.pdf), [joint presentation](presentation/joint-presentation.pptx), [October literature proposal](papers/literature-focused-proposal.pdf) and [original proposal](papers/original-lob-proposal.pdf) document the project’s development.
 
