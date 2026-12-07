@@ -6,19 +6,22 @@ Michael Perez · AMS 520 Machine Learning in Quantitative Finance and AMS 518 Ad
 
 Does adding bid and ask slope improve estimates of displayed purchase cost, and do the estimates improve the pace of a fixed SPY buy? We train two cost-curve families on chronological SPY/BATS displayed-book data and compare the resulting schedules on the same starts and fill constraints. Expected midpoint movement is held at zero. Completion, marked shortfall and empirical tail loss are reported separately.
 
-## Final deliverables
+## Combined AMS 518 and AMS 520 submission
 
-### AMS 520
-
-- [Executed Jupyter notebook](notebooks/AMS520_SPY_BATS.ipynb) and [reproduction instructions](SUBMISSION_REPRODUCTION.md)
-- [Final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx)
+The two courses share one SPY/BATS study and one [final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx). The notebook covers model fitting and evaluation. The report and workbook document the sizing, pacing and tail-risk calculations.
 
 ### AMS 518
 
 - [Project report (PDF)](papers/final/AMS518_Project_Report.pdf)
-- [Final PowerPoint](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx)
 - [Calculation workbook (Excel)](papers/final/AMS518_Calculation_Tables.xlsx)
-- [Research code ZIP](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-final-2026-12-07/AMS518_Research_Code.zip)
+
+### AMS 520
+
+- [Executed Jupyter notebook](notebooks/AMS520_SPY_BATS.ipynb) and [reproduction instructions](SUBMISSION_REPRODUCTION.md)
+
+### Research code
+
+[Download the research code ZIP for both courses](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-final-2026-12-07/AMS518_Research_Code.zip). It includes the notebook, tests and derived tables used to reproduce the reported comparisons.
 
 The [joint technical paper](papers/final/joint-technical-paper.pdf), [course report LaTeX](papers/final/AMS518_Report_LaTeX.zip), [talk guide](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
 
