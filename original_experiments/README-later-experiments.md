@@ -10,6 +10,7 @@ These are the computational drivers used for the later child-cost comparisons, c
 | paired-child-cap-replay-20261205/run_cap_replay.py | Re-run 25-, 50- and 100-unit caps under the original date, depth, cash, continuity and fill constraints |
 | steep-book-holdout-20261205/run_holdout_replay.py | Apply the prespecified steep-book rule to the November 18 release and pair it with fastest feasible |
 | steep-book-holdout-20261205/extract_worst_triggered_trace.py | Verify and trace both policies on the challenger's largest activated loss |
+| [dynamic-pressure-20261207](dynamic-pressure-20261207) | Rerun the $1M pacing policies with assumed pressure entering later prices, cash checks, and learned requests |
 
 ## Authorized local input
 

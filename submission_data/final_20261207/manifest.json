@@ -42,6 +42,20 @@
       "bytes": 286,
       "sha256": "2504e403f7de5c143f51d595c9a8dcdb71602adf2e87c0af4075053f4cc4aad5",
       "source": "Normalized two-policy component sums from the documented example; no underlying time series or per-fill tape"
+    },
+    "dynamic_pressure": {
+      "file": "dynamic_pressure.csv",
+      "rows": 72,
+      "bytes": 8674,
+      "sha256": "c40d4548b1219d7964ee0c9681d4f5051af990b02dfb39d9feb6093b276f481f",
+      "source": "Sealed dynamic $1M replay, full-30; aggregate-only 30-minute/30-second-half-life panel"
+    },
+    "forward_cost": {
+      "file": "forward_cost.csv",
+      "rows": 112,
+      "bytes": 14151,
+      "sha256": "daecb24df6ebb616c281beb2d5cb7638ad6fb49dae92a382d09c36feeac9b472",
+      "source": "Sealed child-cost validation, timestamp-held-out primary discrete sample; equal-date matched forecasts"
     }
   }
 }

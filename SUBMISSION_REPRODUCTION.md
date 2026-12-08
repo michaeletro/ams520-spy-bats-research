@@ -22,9 +22,9 @@ Open the entry-point notebook, choose the Python 3 kernel from the environment, 
 
 ## Evidence scope
 
-The notebook recalculates pooled held-out RMSE, compares the completion and risk numbers on the exact cohort specified by the studies, plots the saved date-omission and stress results, and checks that the quote proxy does not support live impact calibration. The analytic price-pressure break-evens are saved solver results from the original fixed-fill tape calculation. The notebook checks that the aggregate grid brackets them and exposes the depth and half-life sensitivity.
+The notebook recalculates pooled held-out RMSE, compares the completion and risk numbers on the exact cohort specified by the studies, plots the saved date-omission and stress results, and checks that the quote proxy does not support live impact calibration. The analytic price-pressure break-evens are saved solver results from the original fixed-fill tape calculation. The notebook checks the reported crossover brackets against the saved scenario results. It also checks the distinct dynamic stress, where assumed price pressure changes later requests and fills.
 
-This path uses the 16 whitelisted aggregate tables in [submission_data](submission_data/README.md). It does not need any data credential, TWS session, proprietary feed callback, quote-, order-, case-, or child-fill-level file. This is a report-level reproduction from saved estimates and grouped replay summaries. Training the original models, rechecking the date-qualified observations and re-running the simulator require the original, authorized capture inputs and dated releases, which are separate from this path. The packaged computational source supports inspection of the fitting and replay logic. The underlying research did not have access to licensed signed Cboe BZX execution data.
+This path uses the frozen aggregate tables in [submission_data](submission_data/README.md), including eight tables for the final-paper extension. It does not need any data credential, TWS session, proprietary feed callback, quote-, order-, case-, or child-fill-level file. This is a report-level reproduction from saved estimates and grouped replay summaries. Training the original models, rechecking the date-qualified observations and re-running the simulator require the original, authorized capture inputs and dated releases, which are separate from this path. The packaged computational source supports inspection of the fitting and replay logic. The underlying research did not have access to licensed signed Cboe BZX execution data.
 
 ## Reading the results
 
@@ -32,7 +32,7 @@ This path uses the 16 whitelisted aggregate tables in [submission_data](submissi
 - The fixed-unit view keeps all 53 starts for completion. Marked tail statistics use 39 starts, and the paired completed-cost tests use 14 starts. These answer different questions.
 - Matched-dollar charts report completion and CVaR on the same 35 marked starts across the supported target tiers. The sealed $1M result is a reference and does not enter the 12 headline counts.
 - The $5M tier has two eligible starts and no qualified deadline mark. Its CVaR stays blank.
-- The 1M / 30-minute assumed pressure stress uses its original 39 marked starts. The 0.106 and 0.119 crossover values depend on the scenario assumptions. No causal buy-pressure or decay estimate is available from this data.
+- The earlier $1M fixed-fill stress produced analytic crossover estimates of 0.106 and 0.119. The dynamic $1M rerun updates learned requests and applies the original cash check at the stressed price. On the tested 30-second-half-life grid, all seven alternatives first have lower CVaR at 0.12 after losing at 0.10. Completion uses 53 starts and CVaR uses 39 common marks. The threshold and decay are scenario assumptions.
 
 ## Execution robustness extension
 
@@ -41,17 +41,9 @@ The notebook reproduces two distinct exercises for 200-unit orders. The earlier 
 
 ## December 7 final-paper extension
 
-The same notebook now verifies six extra final-paper analytical tables and plots
-child-cap completion/risk, retrospective regime rankings, and the frozen November18
-follow-up. The child-cap chart fixes 39 marks; the fresh-date comparison keeps
-39 starts/38 marks and an eight-start activated diagnostic. These scopes do not
-replace one another. The original case-level CVaR was independently validated;
-the public aggregates alone do not regenerate its individual loss distribution.
+The final-paper extension plots the held-out forecast comparison, the dynamic pressure replay, child-cap results, regime rankings and the frozen November 18 follow-up. The child-cap risk comparison uses 39 common marks. The November 18 comparison uses 39 starts and 38 marks, with a separate eight-start activated subset. The public aggregates reproduce the charts and reported comparisons. Recomputing CVaR from individual outcomes requires the original tapes.
 
-Run the unchanged summary dependency installation, unit tests and notebook Run All.
-The existing GitHub Actions workflow executes those exact commands with no secrets.
-Original-driver source and opt-in private input instructions are in
-original_experiments/README-later-experiments.md. The additional synthetic rule
+The same Run All and unit-test commands cover the extension. The workflow needs no secrets. For the original drivers, see the [experiment index](original_experiments/README-later-experiments.md) and the [dynamic replay protocol](original_experiments/dynamic-pressure-20261207/PROTOCOL.md). The additional synthetic rule
 fixture uses requirements-replay.txt:
 
     python -B original_experiments/steep-book-holdout-20261205/test_replay_challenger.py

@@ -20,9 +20,9 @@ The two courses share one SPY/BATS study, the [15-page joint project report](pap
 
 ### Research code
 
-[Download the research code ZIP for both courses](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-final-2026-12-07/AMS518_Research_Code.zip). It includes the notebook, tests and derived tables used to reproduce the reported comparisons.
+[Download the research code ZIP for both courses](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-reviewed-2026-12-07/AMS518_Research_Code.zip). It includes the notebook, tests and derived tables used to reproduce the reported comparisons.
 
-The [joint technical paper](papers/final/joint-technical-paper.pdf), [joint course report LaTeX](papers/final/AMS518_AMS520_Report_LaTeX.zip), [talk guide](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
+The [joint technical paper](papers/final/joint-technical-paper.pdf), [joint course report LaTeX](papers/final/AMS518_AMS520_Report_LaTeX.zip), [earlier 23-slide talk notes](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
 
 The earlier [joint report](papers/joint-research-report.pdf), [joint presentation](presentation/joint-presentation.pptx), [October literature proposal](papers/literature-focused-proposal.pdf) and [original proposal](papers/original-lob-proposal.pdf) document the project’s development.
 
@@ -36,8 +36,8 @@ The earlier [joint report](papers/joint-research-report.pdf), [joint presentatio
 
 ## Reproduction and data access
 
-Use Python 3.12. Install [requirements-summary.txt](requirements-summary.txt) and run the aggregate unit tests and Jupyter notebook in the [reproduction instructions](SUBMISSION_REPRODUCTION.md). The GitHub Actions workflow runs the same report-level checks. The included derived analytical tables are sufficient to check reported comparisons and rebuild the notebook figures offline.
+Use Python 3.12. Install [requirements-summary.txt](requirements-summary.txt) and run the aggregate unit tests and Jupyter notebook in the [reproduction instructions](SUBMISSION_REPRODUCTION.md). The GitHub Actions workflow runs the same report-level checks. The included derived tables reproduce the notebook charts, including the held-out cost forecast and the dynamic replay on page 12 of the joint report.
 
-The underlying quotes, fitted model objects, and per-start and per-fill tapes need authorized access. The computational source supports reading the cost target, model fit, simulator and risk code without those files. A historical fill in this study is a simulation against displayed quotes. The study does not estimate the causal effect of its purchases on market prices. The assumed price-pressure crossings depend on the stipulated size and half-life.
+The underlying quotes, fitted model objects, and per-start and per-fill tapes need authorized access. The computational source supports reading the cost target, model fit, simulator and risk code without those files. A historical fill in this study is a simulation against displayed quotes. The study does not estimate the causal effect of its purchases on market prices. The dynamic pressure comparison uses assumed pressure and decay. Historical quote sizes and verified deadline marks remain the reference.
 
 The MIT license applies to the research software. Reports, presentations and derived exhibits are provided as course materials.
