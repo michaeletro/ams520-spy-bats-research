@@ -17,7 +17,7 @@ Michael Perez · AMS 520 and AMS 518 · Fall 2026
 ## Report and implementation pointers
 
 - [Joint paper](papers/final/joint-technical-paper.pdf) pp. 3–13 gives the math and forecast figures. Pp. 14–17 connect the planner, fill rules and CVaR. Pp. 18–37 compare model forecasts and pacing by size, cap and regime. Pp. 38–39 show the November 18 holdout and matched worst-start decomposition.
-- [Course report](papers/final/AMS518_Project_Report.pdf) p. 6 derives the Bellman rule, p. 7 defines loss and waiting exposure, pp. 8–12 report the comparisons and p. 13 maps the implementation.
+- [Joint AMS 518 and AMS 520 course report](papers/final/AMS518_AMS520_Project_Report.pdf) pp. 4–6 cover the models and forecast tests, p. 7 derives the Bellman rule, p. 8 defines loss and waiting exposure, pp. 9–13 report the replay and holdout comparisons, and p. 14 maps the implementation.
 - [Static model fit](research/liquidity_aware_hedging/orderbook/cost_curve_models.py#L284) and [forward fit](research/liquidity_aware_hedging/orderbook/daily_gap_models.py#L256) learn the two curve families. [Optimizer](research/liquidity_aware_hedging/orderbook/long_deadline_optimizer.py#L14) chooses the child for the replay. [Replay planner call](research/liquidity_aware_hedging/orderbook/minute_deadline_purchasing.py#L311) and [weighted CVaR](research/liquidity_aware_hedging/orderbook/purchasing_inference.py#L120) map the decision to measured risk.
 - The [frozen holdout protocol](original_experiments/steep-book-holdout-20261205/PROTOCOL.md) and [versioned experiment drivers](original_experiments/README-later-experiments.md) show how the newer checks extend the same simulator and fills.
 

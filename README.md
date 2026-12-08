@@ -8,11 +8,10 @@ Does adding bid and ask slope improve estimates of displayed purchase cost, and 
 
 ## Combined AMS 518 and AMS 520 submission
 
-The two courses share one SPY/BATS study and one [final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx). The notebook covers model fitting and evaluation. The report and workbook document the sizing, pacing and tail-risk calculations.
+The two courses share one SPY/BATS study, the [15-page joint project report](papers/final/AMS518_AMS520_Project_Report.pdf) and the [final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx). The report connects the AMS 520 forecast tests to the AMS 518 sizing, pacing and tail-risk analysis.
 
 ### AMS 518
 
-- [Project report (PDF)](papers/final/AMS518_Project_Report.pdf)
 - [Calculation workbook (Excel)](papers/final/AMS518_Calculation_Tables.xlsx)
 
 ### AMS 520
@@ -23,7 +22,7 @@ The two courses share one SPY/BATS study and one [final PowerPoint with timed no
 
 [Download the research code ZIP for both courses](https://github.com/michaeletro/ams520-spy-bats-research/releases/download/ams518-final-2026-12-07/AMS518_Research_Code.zip). It includes the notebook, tests and derived tables used to reproduce the reported comparisons.
 
-The [joint technical paper](papers/final/joint-technical-paper.pdf), [course report LaTeX](papers/final/AMS518_Report_LaTeX.zip), [talk guide](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
+The [joint technical paper](papers/final/joint-technical-paper.pdf), [joint course report LaTeX](papers/final/AMS518_AMS520_Report_LaTeX.zip), [talk guide](presentation/final/TALK_GUIDE.md), [submission map and findings](FINAL_SUBMISSION.md), [core research source](research/liquidity_aware_hedging/orderbook) and [later computational drivers](original_experiments/README-later-experiments.md) provide supporting material.
 
 The earlier [joint report](papers/joint-research-report.pdf), [joint presentation](presentation/joint-presentation.pptx), [October literature proposal](papers/literature-focused-proposal.pdf) and [original proposal](papers/original-lob-proposal.pdf) document the project’s development.
 
