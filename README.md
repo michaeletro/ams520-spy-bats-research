@@ -8,7 +8,7 @@ Does adding bid and ask slope improve estimates of displayed purchase cost, and 
 
 ## Combined AMS 518 and AMS 520 submission
 
-The two courses share one SPY/BATS study, the [15-page joint project report](papers/final/AMS518_AMS520_Project_Report.pdf) and the [final PowerPoint with timed notes](presentation/final/SPY_BATS_Joint_Presentation_Final_20261207.pptx). The report connects the AMS 520 forecast tests to the AMS 518 sizing, pacing and tail-risk analysis.
+The two courses share one SPY/BATS study, the [15-page joint project report](papers/final/AMS518_AMS520_Project_Report.pdf) and the [15-minute PowerPoint with timed notes](presentation/final/AMS518_AMS520_Presentation.pptx). The report connects the AMS 520 forecast tests to the AMS 518 sizing, pacing and tail-risk analysis.
 
 ### AMS 518
 
