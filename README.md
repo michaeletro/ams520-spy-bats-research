@@ -32,6 +32,8 @@ The earlier [joint report](papers/joint-research-report.pdf), [joint presentatio
 - Fastest feasible leads both completion and 95% CVaR in all 12 primary child-cap and deadline cells. A fixed cap frequently keeps even a large parent’s individual buys at the touch.
 - On the November 18 holdout both policies complete 29 of 39. The prespecified steep-book rule improves mean marked shortfall by 0.067 bp on 38 common marks, with equal full-cohort CVaR. On eight activations it improves mean by 0.320 bp while CVaR rises from 0.953 to 5.622 bp. Each activated tail rests on one case.
 
+- In the $1M dynamic pressure stress at 30 minutes, all seven alternatives first have lower CVaR at the tested 0.12 bp per 1% of top-three ask depth with a 30-second half-life. None matches fastest feasible on completion across the tested grid. Page 12 and slide 22 show the crossover and completion counts.
+
 ## Reproduction and data access
 
 Use Python 3.12. Install [requirements-summary.txt](requirements-summary.txt) and run the aggregate unit tests and Jupyter notebook in the [reproduction instructions](SUBMISSION_REPRODUCTION.md). The GitHub Actions workflow runs the same report-level checks. The included derived analytical tables are sufficient to check reported comparisons and rebuild the notebook figures offline.

@@ -1,8 +1,8 @@
-# 15-minute presentation notes
+# Earlier 23-slide talk notes
 
 Michael Perez · AMS 520 and AMS 518
 
-Use the displayed times as slide-change targets. PDF references are to the 42-page joint paper. The 14-page AMS 518 report follows the same main ideas.
+This document follows the earlier 23-slide talk. The current 25-slide deck has its own timed speaker notes and references to the 15-page course report.
 
 | Slides | Time | Focus | Joint PDF |
 | --- | --- | --- | --- |
@@ -89,9 +89,9 @@ Use the displayed times as slide-change targets. PDF references are to the 42-pa
 
 “At fifteen minutes, monotone with slope levels showed 6.851 basis points of CVaR versus 7.055 for fastest, with twenty-three completions versus thirty-three. The improvement from adding slopes to the same monotone model was only about 0.003 basis points. Removing either October sixteenth or October twentieth reversed the ranking. The five-million-dollar case had two eligible arrivals and no verified deadline marks, which leaves CVaR undefined.”
 
-## 20 · 12:38–13:14 · Treat price pressure as a scenario
+## 20 · 12:38–13:14 · Earlier fixed-fill price-pressure sensitivity
 
-“Here I ask how much hypothetical price pressure would change the ranking. Earlier simulated buys raise the price of later fills, and the scenario halves that effect every thirty seconds. At a one-million-dollar target, the first crossings are around 0.106 and 0.119 basis points per percent of reference depth consumed. The data cannot identify which quote removals were trades. These numbers are sensitivity thresholds from fixed fills.”
+The earlier talk used the fixed-fill sensitivity. In the current deck, use slide 22 at 12:48–13:14. Its chart on page 12 of the 15-page course report shows the dynamic rerun. Each eligible buy raises later fill prices, and the learned schedules can respond. At the tested 0.12 bp per 1% of top-three ask depth, the alternatives first have lower CVaR. Fastest completes 47 of 53, time pacing 6 and power with slope levels and changes 9.
 
 ## 21 · 13:14–13:47 · Report the frozen holdout
 
