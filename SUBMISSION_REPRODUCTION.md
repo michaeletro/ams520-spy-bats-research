@@ -26,6 +26,20 @@ The notebook recalculates pooled held-out RMSE, compares the completion and risk
 
 This path uses the frozen aggregate tables in [submission_data](submission_data/README.md), including eight tables for the final-paper extension. It does not need any data credential, TWS session, proprietary feed callback, quote-, order-, case-, or child-fill-level file. This is a report-level reproduction from saved estimates and grouped replay summaries. Training the original models, rechecking the date-qualified observations and re-running the simulator require the original, authorized capture inputs and dated releases, which are separate from this path. The packaged computational source supports inspection of the fitting and replay logic. The underlying research did not have access to licensed signed Cboe BZX execution data.
 
+## Rebuild the joint report
+
+Extract [the final report source ZIP](papers/final/AMS518_AMS520_Report_LaTeX.zip).
+In its `ams518-520-source` directory, run the following command with a LaTeX
+distribution that includes `latexmk` and `pdflatex`:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error AMS518_AMS520_Project_Report.tex
+```
+
+The bundle uses saved figures and tables. Rebuilding the typeset report and
+recreating the notebook exhibits are distinct from refitting and replaying the
+original empirical study.
+
 ## Reading the results
 
 - Static cost prediction uses five held-out dates. Compare slope-augmented and base within each cost family.

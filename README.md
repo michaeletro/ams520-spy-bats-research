@@ -34,6 +34,28 @@ The earlier [joint report](papers/joint-research-report.pdf), [joint presentatio
 
 - In the $1M dynamic pressure stress at 30 minutes, all seven alternatives first have lower CVaR at the tested 0.12 bp per 1% of top-three ask depth with a 30-second half-life. None matches fastest feasible on completion across the tested grid. Page 12 and slide 22 show the crossover and completion counts.
 
+## Phase III clean run
+
+Use Python 3.12. These commands run the same checks as GitHub Actions without
+brokerage access or credentials.
+
+```sh
+git clone https://github.com/michaeletro/ams520-spy-bats-research.git
+cd ams520-spy-bats-research
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-summary.txt
+python -m unittest discover -s tests -p 'test_ams520_*.py' -v
+jupyter nbconvert --to notebook --execute notebooks/AMS520_SPY_BATS.ipynb \
+  --ExecutePreprocessor.timeout=120 --output-dir=/tmp/ams520-notebook
+```
+
+For Windows activation and the exact scope of the rerun, see
+[SUBMISSION_REPRODUCTION.md](SUBMISSION_REPRODUCTION.md). These checks reproduce
+the notebook analysis from the included aggregate inputs. Refitting the original
+models and rebuilding fills require the separately authorized inputs described
+below.
+
 ## Reproduction and data access
 
 Use Python 3.12. Install [requirements-summary.txt](requirements-summary.txt) and run the aggregate unit tests and Jupyter notebook in the [reproduction instructions](SUBMISSION_REPRODUCTION.md). The GitHub Actions workflow runs the same report-level checks. The included derived tables reproduce the notebook charts, including the held-out cost forecast and the dynamic replay on page 12 of the joint report.
